@@ -51,7 +51,7 @@ function pos(o){
 function paint(){
   const q=S.q,list=all(),n=Object.keys(prog).length;
   $("#score").textContent=`Đúng ngay lần đầu ${Object.values(prog).filter(x=>x.ok).length}/${n} câu`;
-  $("#prev").disabled=i===0;$("#next").disabled=i===list.length-1;
+  const pv=$("#prev"),nx=$("#next");if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===list.length-1;
   $("#meta").textContent=`Đề ${q.test_id} · Câu ${q.rawId} (${i+1}/${list.length})`+(asArr(q.type).length?" · "+asArr(q.type).map(t=>TYPE_VI[t]||t).join(", "):"");
   $("#auto").textContent="Tự chạy: "+(S.auto?"Bật":"Tắt");$("#auto").classList.toggle("on",S.auto);
   paintSent();paintVi();paintOpts();paintBox();
@@ -60,15 +60,18 @@ function paintSent(){
   const {tokens,segs,q}=S,c=cur(),L=S.phase==="lesson",h0={};let h="";
   const op={},cl={};segs.forEach(s=>{(op[s.a]=op[s.a]||[]).push(s);(cl[s.b]=cl[s.b]||[]).push(s)});
   const vr=c&&c.k==="vocab"?c.r:null,seenR=[...S.seen].map(vi=>S.vr[vi]).filter(Boolean);
+  const gl={},ge={};[...S.seen,...(c&&c.k==="vocab"?[c.vi]:[])].forEach(vi=>{const r=S.vr[vi];if(r&&!gl[r[0]]&&!ge[r[1]]){const g={v:S.voc[vi],cur:!!(c&&c.k==="vocab"&&c.vi===vi)};gl[r[0]]=g;ge[r[1]]=g}});
   tokens.forEach((t,k)=>{
     (op[k]||[]).forEach(s=>{const ask=L&&c.k==="seg"&&!S.ok&&c.seg.id!==undefined&&!s.blank;
       h+=`<span class="sg${S.rev.has(s.id)?" rev":""}${ask?" ask":""}" data-seg="${esc(s.id)}" style="--c:${rc(s.role)}"><b class="lab">${esc(s.g.label||s.role)}</b>`});
+    if(gl[k])h+=`<ruby class="vg${gl[k].cur?" cur":""}">`;
     const txt=esc(q.question.slice(t.s,t.e));
     if(t.t==="space"||t.t==="punct")h+=txt;
     else if(t.t==="blank"){const w=S.filled||S.phase==="right"?S.cw:"";
       h+=`<span class="tk blank${w?" ok":""}${L&&c.k==="blank"?" cur":""}">${w?esc(w):"&nbsp;"}</span>`}
     else{const cu=vr&&k>=vr[0]&&k<=vr[1],se=seenR.some(r=>k>=r[0]&&k<=r[1]);
       h+=`<span class="tk${cu?" cur":se?" seen":""}" data-t="${k}">${txt}</span>`}
+    if(ge[k])h+=`<rt>${esc(ge[k].v.meaning)}${ge[k].cur&&ge[k].v.word_form?" · "+esc(ge[k].v.word_form):""}</rt></ruby>`;
     (cl[k]||[]).forEach(()=>h+="</span>");
   });
   $("#sent").innerHTML=h;
@@ -91,12 +94,12 @@ function paintOpts(){
 }
 function paintBox(){
   const c=cur(),L=S.phase==="lesson",N=S.steps.length;let h="",ctl="";
-  if(S.phase==="pick")h=`<div class="big">Chọn đáp án phù hợp nhất cho chỗ trống.</div>`;
+  if(S.phase==="pick")h=`<div class="big"><b>Đọc câu bên dưới và chọn đáp án đúng cho chỗ trống.</b></div><div class="mute">Nếu chọn sai, bạn sẽ được hướng dẫn phân tích từng bước.</div>`;
   else if(S.phase==="right")h=`<div class="good">Chính xác!</div><div class="big">Bạn có cần giải thích không?</div><div class="row" style="margin-top:8px"><button class="pri" id="yes">Có, giải thích</button><button id="no">Không, câu tiếp</button></div>`;
   else{
-    if(S.banner&&S.step===0)h+=`<div class="bad">SAI RỒI</div>`;
-    if(c.k==="vocab")h+=`<div class="mute">Từ vựng</div><div class="big"><b>${esc(c.v.word)}</b>${c.v.word_form?` <span class="mute">(${esc(c.v.word_form)})</span>`:""}: ${esc(c.v.meaning)}</div>`;
-    else if(c.k==="seg")h+=`<div class="big"><b>${esc(askText(c.seg))}</b></div>`+(S.ok?`<div style="margin-top:6px"><b>${esc(c.seg.g.text)}</b> = ${esc(c.seg.g.meaning)}. ${esc(c.seg.g.description||"")}</div>`:`<div class="mute">Bấm vào phần trả lời ngay trong câu.${S.tries>=2?" Gợi ý: "+esc(c.seg.g.description||""):""}</div>${S.msg?`<div>${esc(S.msg)}</div>`:""}`);
+    h+=stagesHTML();
+    if(c.k==="vocab"){const vs=S.steps.filter(x=>x.k==="vocab");h+=`<div class="big">Từ vựng ${vs.indexOf(c)+1}/${vs.length}: nghĩa hiện ngay phía trên từ đang tô vàng trong câu.</div>`}
+    else if(c.k==="seg")h+=`<div class="big"><b>${esc(askText(c.seg))}</b></div>`+(S.ok?`<div style="margin-top:6px"><b>${esc(c.seg.g.text)}</b> = ${esc(c.seg.g.meaning)}. ${esc(c.seg.g.description||"")}</div>`:`<div class="mute">Bấm vào phần trả lời trong câu ở bên dưới.${S.tries>=2?" Gợi ý: "+esc(c.seg.g.description||""):""}</div>${S.msg?`<div>${esc(S.msg)}</div>`:""}`);
     else if(c.k==="blank"){h+=blankHTML()}else if(c.k==="x"){const b=S.segs.find(s=>s.blank).g,ba=S.ex.blank_analysis||{};
       h+=`<div class="big">Chỗ trống trả lời câu hỏi: <b>“${esc(b.label||"")}”</b></div><div>${esc(b.description||"")}</div>${(ba.reasoning||[]).length?`<ul>${ba.reasoning.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}${ba.required_type?`<div style="margin-top:6px">Vậy cần một <b>${esc(ba.required_type_vi||ba.required_type)}</b>. ${esc(ba.required_type_explanation||"")}</div>`:""}`}
     else if(c.k==="opts")h+=`<div class="big">So sánh nghĩa và từ loại (đoán theo đuôi từ) của 4 lựa chọn bên dưới.</div>`;
@@ -159,7 +162,7 @@ $("#opts").onclick=e=>{
   const b=e.target.closest("[data-opt]");if(!b)return;const k=b.dataset.opt,q=S.q;
   if(S.phase==="pick"){
     prog[q.id]={ok:k===q.answer};save();
-    if(k===q.answer){S.phase="right";S.ok=true;paint()}else{S.bad.add(k);S.banner=true;startLesson()}
+    if(k===q.answer){S.phase="right";S.ok=true;paint()}else{S.bad.add(k);S.locked=true;paint();showBoom()}
   }else if(cur().k==="choose"){
     if(k===q.answer)reveal();
     else{S.bad.add(k);const oa=(S.ex.option_analysis||[]).find(o=>o.option===k);S.msg="Chưa đúng. "+(oa?oa.reason:"Hãy xem lại loại từ cần điền.");paint()}
@@ -174,9 +177,25 @@ $("#box").onclick=e=>{
 };
 $("#auto").onclick=()=>{S.auto=!S.auto;paint();sched()};
 const nav=d=>{i+=d;load();paint();scrollTo(0,0)};
-$("#prev").onclick=()=>nav(-1);$("#next").onclick=()=>nav(1);
+if($("#prev"))$("#prev").onclick=()=>nav(-1);if($("#next"))$("#next").onclick=()=>nav(1);
 $("#reset").onclick=()=>{const b=$("#reset");if(!b.dataset.c){b.dataset.c=1;b.textContent="Bấm lần nữa để xác nhận";setTimeout(()=>{delete b.dataset.c;b.textContent="Làm lại từ đầu"},3000);return}
   prog={};i=0;save();delete b.dataset.c;b.textContent="Làm lại từ đầu";load();paint()};
+const ST={vocab:"Từ vựng",seg:"Tách câu",blank:"Chỗ trống",opts:"So sánh",choose:"Chọn lại",trans:"Dịch"};
+function stagesHTML(){
+  const order=[],c=cur();S.steps.forEach(s=>{if(!order.includes(s.k))order.push(s.k)});
+  return `<div class="stages">${order.map((k,n)=>`<span class="stg${k===c.k?" on":""}">${n+1}. ${ST[k]}</span>`).join("")}</div>`;
+}
+function showBoom(){
+  let d=$("#boom");
+  if(!d){
+    d=document.createElement("dialog");d.id="boom";
+    d.innerHTML='<div class="boom-fx" aria-hidden="true">💥</div><h2>Sai rồi, hãy lấy giấy bút ra học bài này ngay!</h2><p><b>Bạn sẵn sàng chưa?</b></p><button class="pri" id="ready">Sẵn sàng</button>';
+    document.body.appendChild(d);
+    d.addEventListener("cancel",e=>e.preventDefault());
+    d.querySelector("#ready").onclick=()=>{d.close();S.locked=false;startLesson()};
+  }
+  d.showModal();d.querySelector("#ready").focus();
+}
 function finish(){
   clearTimeout(S.timer);
   const ok=Object.values(prog).filter(x=>x.ok).length,n=all().length,pct=n?Math.round(ok/n*100):0;
