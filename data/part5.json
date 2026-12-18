@@ -25,7 +25,7 @@
                 "id": "subject",
                 "text": "The lecture",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Bài giảng",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -33,7 +33,7 @@
                 "id": "verb",
                 "text": "will take place",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ diễn ra",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -180,7 +180,7 @@
                 "id": "subject",
                 "text": "The ------- antique shop in Pepper Valley",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Cửa hàng đồ cổ cuối cùng ở Pepper Valley",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -188,7 +188,7 @@
                 "id": "verb",
                 "text": "will close down",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ đóng cửa",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -196,7 +196,7 @@
                 "id": "complement",
                 "text": "next month.",
                 "role": "adverbial",
-                "label": "Thông tin bổ sung là gì?",
+                "label": "Thông tin bổ sung",
                 "meaning": "vào tháng tới.",
                 "description": "Bổ sung thông tin về hành động, thời gian, địa điểm hoặc mục đích."
               },
@@ -331,7 +331,7 @@
                 "id": "subject",
                 "text": "Merryville residents",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Cư dân Merryville",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -339,7 +339,7 @@
                 "id": "verb",
                 "text": "will receive",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ nhận được",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -496,7 +496,7 @@
                 "id": "subject",
                 "text": "Ms. Ayo",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "bà Ayo",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -504,7 +504,7 @@
                 "id": "verb",
                 "text": "was selected",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "được chọn",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -657,7 +657,7 @@
                 "id": "verb",
                 "text": "do not open",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đừng mở",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -794,7 +794,7 @@
                 "id": "subject",
                 "text": "The hiring manager",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Người quản lý tuyển dụng",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -802,7 +802,7 @@
                 "id": "verb",
                 "text": "considered",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã xem xét",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -940,7 +940,7 @@
                 "id": "subject",
                 "text": "Mr. Sakamoto",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "ông Sakamoto",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -948,7 +948,7 @@
                 "id": "verb",
                 "text": "will leave",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ đến",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -1091,7 +1091,7 @@
                 "id": "subject",
                 "text": "Tarateer Pharmaceuticals",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Tarateer Pharmaceuticals",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -1099,7 +1099,7 @@
                 "id": "verb",
                 "text": "is varying",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đang thay đổi",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -1242,7 +1242,7 @@
                 "id": "subject",
                 "text": "Dynart, Inc.",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Công ty Dynart, Inc.",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -1250,7 +1250,7 @@
                 "id": "verb",
                 "text": "seeks",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "liên tục tìm kiếm",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -1392,7 +1392,7 @@
                 "id": "subject",
                 "text": "The cash registers at Pirkle Books",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Các máy tính tiền tại Pirkle Books",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -1400,7 +1400,7 @@
                 "id": "verb",
                 "text": "calculate",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "tính",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -1537,7 +1537,7 @@
                 "id": "subject",
                 "text": "The product team",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Nhóm sản phẩm",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -1545,7 +1545,7 @@
                 "id": "verb",
                 "text": "is designing",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đang thiết kế",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -1682,7 +1682,7 @@
                 "id": "subject",
                 "text": "it",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "việc mở rộng nhà kho vào thời điểm này",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -1690,7 +1690,7 @@
                 "id": "verb",
                 "text": "would not be",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ không có trách nhiệm về mặt tài chính",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -1833,7 +1833,7 @@
                 "id": "subject",
                 "text": "Analysts",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Các nhà phân tích",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -1841,7 +1841,7 @@
                 "id": "verb",
                 "text": "cannot say",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "không thể nói",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -1978,7 +1978,7 @@
                 "id": "subject",
                 "text": "Elegancia Dishware",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Elegancia Dishware",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -1986,7 +1986,7 @@
                 "id": "verb",
                 "text": "is soliciting",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đang thu thập",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -2123,7 +2123,7 @@
                 "id": "subject",
                 "text": "Rain gardens",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Vườn mưa",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -2131,7 +2131,7 @@
                 "id": "verb",
                 "text": "are intended",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "được thiết kế",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -2268,7 +2268,7 @@
                 "id": "subject",
                 "text": "Theta Industries’ training program",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Chương trình đào tạo của Theta Industries",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -2276,7 +2276,7 @@
                 "id": "verb",
                 "text": "aims",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "nhằm",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -2414,7 +2414,7 @@
                 "id": "subject",
                 "text": "The board of directors",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Hội đồng quản trị",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -2422,7 +2422,7 @@
                 "id": "verb",
                 "text": "has voted",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã bỏ phiếu",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -2565,7 +2565,7 @@
                 "id": "subject",
                 "text": "The finance director",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Giám đốc tài chính",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -2573,7 +2573,7 @@
                 "id": "verb",
                 "text": "gave",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã phê duyệt",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -2700,7 +2700,7 @@
                 "id": "subject",
                 "text": "The newspaper article",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Bài báo",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -2708,7 +2708,7 @@
                 "id": "verb",
                 "text": "describes",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "mô tả",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -2840,7 +2840,7 @@
                 "id": "subject",
                 "text": "Mr. Ellis and Ms. Barnes",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Ông Ellis và bà Barnes",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -2848,7 +2848,7 @@
                 "id": "verb",
                 "text": "were",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đều có trình độ cao",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -2991,7 +2991,7 @@
                 "id": "subject",
                 "text": "Ennis Photography",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Ennis Photography",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -2999,7 +2999,7 @@
                 "id": "verb",
                 "text": "purchased",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã mua",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -3136,7 +3136,7 @@
                 "id": "subject",
                 "text": "Marburton residents who wish to ------- a home",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Cư dân Marburton muốn bán nhà",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -3144,7 +3144,7 @@
                 "id": "verb",
                 "text": "should contact",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "nên liên hệ",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -3152,7 +3152,7 @@
                 "id": "complement",
                 "text": "the award-winning team at Kwan Real Estate.",
                 "role": "adverbial",
-                "label": "Thông tin bổ sung là gì?",
+                "label": "Thông tin bổ sung",
                 "meaning": "với đội ngũ từng đoạt giải thưởng tại Kwan Real Estate.",
                 "description": "Bổ sung thông tin về hành động, thời gian, địa điểm hoặc mục đích."
               },
@@ -3282,7 +3282,7 @@
                 "id": "subject",
                 "text": "Maswa Bistro",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Maswa Bistro",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -3290,7 +3290,7 @@
                 "id": "verb",
                 "text": "began",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã bắt đầu",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -3427,7 +3427,7 @@
                 "id": "subject",
                 "text": "The City of Doyle's new downtown parking -------",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Các quy định đỗ xe mới ở trung tâm thành phố Doyle",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -3435,7 +3435,7 @@
                 "id": "verb",
                 "text": "have been met",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã vấp phải",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -3443,7 +3443,7 @@
                 "id": "complement",
                 "text": "with opposition by residents and visitors.",
                 "role": "adverbial",
-                "label": "Thông tin bổ sung là gì?",
+                "label": "Thông tin bổ sung",
                 "meaning": "sự phản đối của cư dân và khách tham quan.",
                 "description": "Bổ sung thông tin về hành động, thời gian, địa điểm hoặc mục đích."
               },
@@ -3573,7 +3573,7 @@
                 "id": "subject",
                 "text": "the plumbing position",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Vị trí công việc ngành sửa ống nước",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -3581,7 +3581,7 @@
                 "id": "verb",
                 "text": "requires",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đòi hỏi",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -3714,7 +3714,7 @@
                 "id": "subject",
                 "text": "Omega Cellular",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Omega Cellular",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -3722,7 +3722,7 @@
                 "id": "verb",
                 "text": "guarantees",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đảm bảo",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -3865,7 +3865,7 @@
                 "id": "subject",
                 "text": "Mr. Ko",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "ông Ko",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -3873,7 +3873,7 @@
                 "id": "verb",
                 "text": "has worked",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã làm việc",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -4015,7 +4015,7 @@
                 "id": "subject",
                 "text": "Milltown Hospital’s cafeteria",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Căng tin Bệnh viện Milltown",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -4023,7 +4023,7 @@
                 "id": "verb",
                 "text": "serves",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "phục vụ",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -4161,7 +4161,7 @@
                 "id": "subject",
                 "text": "The store's entire inventory of lumber",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Toàn bộ hàng tồn kho gỗ của cửa hàng",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -4169,7 +4169,7 @@
                 "id": "verb",
                 "text": "comes",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đến",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -4307,7 +4307,7 @@
                 "id": "subject",
                 "text": "our mechanics",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "thợ máy của chúng tôi",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -4315,7 +4315,7 @@
                 "id": "verb",
                 "text": "will determine",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ xác định",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -4447,7 +4447,7 @@
                 "id": "subject",
                 "text": "The all-new Amore sports sedan",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Mẫu sedan thể thao hoàn toàn mới Amore",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -4455,7 +4455,7 @@
                 "id": "verb",
                 "text": "is engineered",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "được thiết kế",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -4592,7 +4592,7 @@
                 "id": "subject",
                 "text": "The staff",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Nhân viên",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -4600,7 +4600,7 @@
                 "id": "verb",
                 "text": "was grateful",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "rất biết ơn",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -4737,7 +4737,7 @@
                 "id": "subject",
                 "text": "The next meeting of the planning committee",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Cuộc họp tiếp theo của ủy ban quy hoạch",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -4745,7 +4745,7 @@
                 "id": "verb",
                 "text": "will be held",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ được tổ chức",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -4871,7 +4871,7 @@
                 "id": "subject",
                 "text": "Reimbursement for travel expenses",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Khoản hoàn trả chi phí đi lại",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -4879,7 +4879,7 @@
                 "id": "verb",
                 "text": "will be included",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ được tính",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -5016,7 +5016,7 @@
                 "id": "subject",
                 "text": "The ------- design engineer on the drone camera project",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Kỹ sư thiết kế trưởng trong dự án camera máy bay không người lái",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -5024,7 +5024,7 @@
                 "id": "verb",
                 "text": "is",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "là",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -5032,7 +5032,7 @@
                 "id": "complement",
                 "text": "Iseul Bae.",
                 "role": "adverbial",
-                "label": "Thông tin bổ sung là gì?",
+                "label": "Thông tin bổ sung",
                 "meaning": "Iseul Bae.",
                 "description": "Bổ sung thông tin về hành động, thời gian, địa điểm hoặc mục đích."
               },
@@ -5156,7 +5156,7 @@
                 "id": "subject",
                 "text": "Mr. Kim",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "ông Kim",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -5164,7 +5164,7 @@
                 "id": "verb",
                 "text": "was able to decide",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã có thể quyết định",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -5306,7 +5306,7 @@
                 "id": "subject",
                 "text": "Please",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Vui lòng",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -5314,7 +5314,7 @@
                 "id": "verb",
                 "text": "remove",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "dọn",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -5446,7 +5446,7 @@
                 "id": "subject",
                 "text": "The Southport ------- plant",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Nhà máy sản xuất Southport",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -5454,7 +5454,7 @@
                 "id": "verb",
                 "text": "is expected",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "dự kiến",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -5462,7 +5462,7 @@
                 "id": "complement",
                 "text": "to begin production in three days.",
                 "role": "adverbial",
-                "label": "Thông tin bổ sung là gì?",
+                "label": "Thông tin bổ sung",
                 "meaning": "sẽ bắt đầu hoạt động trong ba ngày nữa.",
                 "description": "Bổ sung thông tin về hành động, thời gian, địa điểm hoặc mục đích."
               },
@@ -5592,7 +5592,7 @@
                 "id": "subject",
                 "text": "a candidate",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "ứng viên",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -5600,7 +5600,7 @@
                 "id": "verb",
                 "text": "must complete",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "phải hoàn thành",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -5732,7 +5732,7 @@
                 "id": "subject",
                 "text": "Ms. Yu",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "cô Yu",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -5740,7 +5740,7 @@
                 "id": "verb",
                 "text": "has already mastered",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã thành thạo",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -5887,7 +5887,7 @@
                 "id": "subject",
                 "text": "Ms. Clayton",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Cô Clayton",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -5895,7 +5895,7 @@
                 "id": "verb",
                 "text": "was",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "cảm thấy nhẹ nhõm",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -6037,7 +6037,7 @@
                 "id": "subject",
                 "text": "the company",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "công ty",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -6045,7 +6045,7 @@
                 "id": "verb",
                 "text": "has grown",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã phát triển",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -6187,7 +6187,7 @@
                 "id": "subject",
                 "text": "Safety",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "An toàn",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -6195,7 +6195,7 @@
                 "id": "verb",
                 "text": "must always be",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "luôn phải là",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -6327,7 +6327,7 @@
                 "id": "subject",
                 "text": "Central Science Museum",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Bảo tàng Khoa học Trung tâm",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -6335,7 +6335,7 @@
                 "id": "verb",
                 "text": "hosts",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "tổ chức",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -6467,7 +6467,7 @@
                 "id": "subject",
                 "text": "Conradia Computers",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Conradia Computers",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -6475,7 +6475,7 @@
                 "id": "verb",
                 "text": "changed",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã thay đổi",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -6612,7 +6612,7 @@
                 "id": "subject",
                 "text": "Xaniper Industries",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Xaniper Industries",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -6620,7 +6620,7 @@
                 "id": "verb",
                 "text": "may take",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "có thể mất",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -6762,7 +6762,7 @@
                 "id": "subject",
                 "text": "All of our tablet computers",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Tất cả máy tính bảng của chúng tôi",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -6770,7 +6770,7 @@
                 "id": "verb",
                 "text": "come",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đều đi kèm",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -6902,7 +6902,7 @@
                 "id": "subject",
                 "text": "The Exprite Foundation Board of Directors",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Ban giám đốc Quỹ Exprite",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -6910,7 +6910,7 @@
                 "id": "verb",
                 "text": "is",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "gồm",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -7052,7 +7052,7 @@
                 "id": "subject",
                 "text": "Mortgage brokers",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Các nhà môi giới thế chấp",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -7060,7 +7060,7 @@
                 "id": "verb",
                 "text": "prefer",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "thích",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -7197,7 +7197,7 @@
                 "id": "subject",
                 "text": "Management",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Ban quản lý",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -7205,7 +7205,7 @@
                 "id": "verb",
                 "text": "will identify",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ xác định",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -7332,7 +7332,7 @@
                 "id": "subject",
                 "text": "we",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "chúng tôi",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -7340,7 +7340,7 @@
                 "id": "verb",
                 "text": "understand",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "hiểu",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -7472,7 +7472,7 @@
                 "id": "subject",
                 "text": "clients",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "khách hàng",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -7480,7 +7480,7 @@
                 "id": "verb",
                 "text": "receive, pay, and can make",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "nhận lãi suất, không phải trả phí và có thể thực hiện",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -7617,7 +7617,7 @@
                 "id": "subject",
                 "text": "Farist Bakery",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Farist Bakery",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -7625,7 +7625,7 @@
                 "id": "verb",
                 "text": "is located",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "nằm",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -7767,7 +7767,7 @@
                 "id": "subject",
                 "text": "The presentations",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Các bài thuyết trình",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -7775,7 +7775,7 @@
                 "id": "verb",
                 "text": "were",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "ngắn hơn",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -7901,7 +7901,7 @@
                 "id": "subject",
                 "text": "your order",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "đơn hàng của bạn",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -7909,7 +7909,7 @@
                 "id": "verb",
                 "text": "will arrive",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ đến",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -8035,7 +8035,7 @@
                 "id": "subject",
                 "text": "Several Seoul-based companies",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Một số công ty có trụ sở tại Seoul",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -8043,7 +8043,7 @@
                 "id": "verb",
                 "text": "have redesigned",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã thiết kế lại",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -8051,7 +8051,7 @@
                 "id": "complement",
                 "text": "their workplaces to be more colorful and comfortable.",
                 "role": "adverbial",
-                "label": "Thông tin bổ sung là gì?",
+                "label": "Thông tin bổ sung",
                 "meaning": "nơi làm việc của họ một cách đáng chú ý để trở nên nhiều màu sắc và thoải mái hơn.",
                 "description": "Bổ sung thông tin về hành động, thời gian, địa điểm hoặc mục đích."
               },
@@ -8175,7 +8175,7 @@
                 "id": "subject",
                 "text": "The employee picnic",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Buổi dã ngoại của nhân viên",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -8183,7 +8183,7 @@
                 "id": "verb",
                 "text": "will be postponed",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "sẽ được hoãn",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -8315,7 +8315,7 @@
                 "id": "subject",
                 "text": "The accounting department",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Phòng kế toán",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -8323,7 +8323,7 @@
                 "id": "verb",
                 "text": "is",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đang",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -8455,7 +8455,7 @@
                 "id": "subject",
                 "text": "Pink Geranium Coffee",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "Pink Geranium Coffee",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -8463,7 +8463,7 @@
                 "id": "verb",
                 "text": "has struggled",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "đã gặp khó khăn",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
@@ -8601,7 +8601,7 @@
                 "id": "subject",
                 "text": "Mr. Ohtani",
                 "role": "subject",
-                "label": "Ai/cái gì? (Chủ thể) ",
+                "label": "S",
                 "meaning": "ông Ohtani",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
@@ -8609,7 +8609,7 @@
                 "id": "verb",
                 "text": "expects",
                 "role": "verb",
-                "label": "Làm gì / ở trạng thái nào?",
+                "label": "V",
                 "meaning": "mong",
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },

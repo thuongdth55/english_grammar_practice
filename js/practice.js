@@ -63,15 +63,15 @@ function paintSent(){
   const gl={},ge={};[...S.seen,...(c&&c.k==="vocab"?[c.vi]:[])].forEach(vi=>{const r=S.vr[vi];if(r&&!gl[r[0]]&&!ge[r[1]]){const g={v:S.voc[vi],cur:!!(c&&c.k==="vocab"&&c.vi===vi)};gl[r[0]]=g;ge[r[1]]=g}});
   tokens.forEach((t,k)=>{
     (op[k]||[]).forEach(s=>{const ask=L&&c.k==="seg"&&!S.ok&&c.seg.id!==undefined&&!s.blank;
-      h+=`<span class="sg${S.rev.has(s.id)?" rev":""}${ask?" ask":""}" data-seg="${esc(s.id)}" style="--c:${rc(s.role)}"><b class="lab">${esc(s.g.label||s.role)}</b>`});
-    if(gl[k])h+=`<ruby class="vg${gl[k].cur?" cur":""}">`;
+      h+=`<span class="sg${S.rev.has(s.id)?" rev":""}${ask?" ask":""}" data-seg="${esc(s.id)}" style="--c:${rc(s.role)}">${s.id==="blank"?"":`<b class="lab">${esc(s.g.label||s.role)}</b>`}`});
+    if(gl[k])h+=`<span class="vg${gl[k].cur?" cur":""}"><span class="vn">${esc(gl[k].v.meaning)}${gl[k].cur&&gl[k].v.word_form?" · "+esc(gl[k].v.word_form):""}</span><span class="vb">`;
     const txt=esc(q.question.slice(t.s,t.e));
     if(t.t==="space"||t.t==="punct")h+=txt;
     else if(t.t==="blank"){const w=S.filled||S.phase==="right"?S.cw:"";
       h+=`<span class="tk blank${w?" ok":""}${L&&c.k==="blank"?" cur":""}">${w?esc(w):"&nbsp;"}</span>`}
     else{const cu=vr&&k>=vr[0]&&k<=vr[1],se=seenR.some(r=>k>=r[0]&&k<=r[1]);
       h+=`<span class="tk${cu?" cur":se?" seen":""}" data-t="${k}">${txt}</span>`}
-    if(ge[k])h+=`<rt>${esc(ge[k].v.meaning)}${ge[k].cur&&ge[k].v.word_form?" · "+esc(ge[k].v.word_form):""}</rt></ruby>`;
+    if(ge[k])h+="</span></span>";
     (cl[k]||[]).forEach(()=>h+="</span>");
   });
   $("#sent").innerHTML=h;
