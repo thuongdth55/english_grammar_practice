@@ -60,7 +60,7 @@ function paintSent(){
   const {tokens,segs,q}=S,c=cur(),L=S.phase==="lesson",h0={};let h="";
   const op={},cl={};segs.forEach(s=>{(op[s.a]=op[s.a]||[]).push(s);(cl[s.b]=cl[s.b]||[]).push(s)});
   const vr=c&&c.k==="vocab"?c.r:null,seenR=[...S.seen].map(vi=>S.vr[vi]).filter(Boolean);
-  const gl={},ge={};[...S.seen,...(c&&c.k==="vocab"?[c.vi]:[])].forEach(vi=>{const r=S.vr[vi];if(r&&!gl[r[0]]&&!ge[r[1]]){const g={v:S.voc[vi],cur:!!(c&&c.k==="vocab"&&c.vi===vi)};gl[r[0]]=g;ge[r[1]]=g}});
+  S.vn=false;const gl={},ge={};[...S.seen,...(c&&c.k==="vocab"?[c.vi]:[])].forEach(vi=>{const r=S.vr[vi];if(r&&!gl[r[0]]&&!ge[r[1]]){const g={v:S.voc[vi],cur:!!(c&&c.k==="vocab"&&c.vi===vi)};gl[r[0]]=g;ge[r[1]]=g}});
   tokens.forEach((t,k)=>{
     (op[k]||[]).forEach(s=>{const ask=L&&c.k==="seg"&&!S.ok&&c.seg.id!==undefined&&!s.blank;
       h+=`<span class="sg${S.rev.has(s.id)?" rev":""}${ask?" ask":""}" data-seg="${esc(s.id)}" style="--c:${rc(s.role)}">${s.id==="blank"?"":`<b class="lab">${esc(s.g.label||s.role)}</b>`}`});
@@ -71,7 +71,7 @@ function paintSent(){
       h+=`<span class="tk blank${w?" ok":""}${L&&c.k==="blank"?" cur":""}">${w?esc(w):"&nbsp;"}</span>`}
     else{const cu=vr&&k>=vr[0]&&k<=vr[1],se=seenR.some(r=>k>=r[0]&&k<=r[1]);
       h+=`<span class="tk${cu?" cur":se?" seen":""}" data-t="${k}">${txt}</span>`}
-    if(ge[k])h+="</span></span>";
+    if(ge[k]){h+="</span></span>";if(ge[k].cur){h+='<button class="pri vnext">Next ▸</button>';S.vn=true}}
     (cl[k]||[]).forEach(()=>h+="</span>");
   });
   $("#sent").innerHTML=h;
@@ -95,7 +95,7 @@ function paintOpts(){
 function paintBox(){
   const c=cur(),L=S.phase==="lesson",N=S.steps.length;let h="",ctl="";
   if(S.phase==="pick")h=`<div class="big"><b>Đọc câu bên dưới và chọn đáp án đúng cho chỗ trống.</b></div><div class="mute">Nếu chọn sai, bạn sẽ được hướng dẫn phân tích từng bước.</div>`;
-  else if(S.phase==="right")h=`<div class="good">Chính xác!</div><div class="big">Bạn có cần giải thích không?</div><div class="row" style="margin-top:8px"><button class="pri" id="yes">Có, giải thích</button><button id="no">Không, câu tiếp</button></div>`;
+  else if(S.phase==="right")h=`<div class="big"><b>Bạn có cần giải thích không?</b></div><div class="row" style="margin-top:8px"><button class="pri" id="yes">Có, giải thích</button><button id="no">Không, câu tiếp</button></div>`;
   else{
     h+=stagesHTML();
     if(c.k==="vocab"){const vs=S.steps.filter(x=>x.k==="vocab");h+=`<div class="big">Từ vựng ${vs.indexOf(c)+1}/${vs.length}: nghĩa hiện ngay phía trên từ đang tô vàng trong câu.</div>`}
@@ -107,7 +107,7 @@ function paintBox(){
     else h+=`<div class="good">Hoàn thành! Câu đã đầy đủ và bản dịch ở ngay dưới câu tiếng Anh.</div><div class="row" style="margin-top:8px"><button class="pri" id="nq">Câu tiếp</button><button id="again">Xem lại giải thích</button></div>`;
     if(c.k!=="trans")ctl=`<div class="row" style="margin-top:10px"><span class="mute">Bước ${S.step+1}/${N}</span><button class="pri" id="nx">${interactive()?"Xem đáp án":"Next"}</button></div>`;
   }
-  $("#box").innerHTML=h+ctl;
+  $("#box").innerHTML=h+ctl;$("#box").hidden=!!(S.phase==="lesson"&&S.vn);
 }
 const TIPS={noun:"Danh từ là tên của người, vật, sự việc (manager, résumé…). Chỗ trống này không phải tên gọi của ai hay cái gì.",verb:"Động từ chỉ hành động. Câu đã có động từ chính rồi, thêm một động từ nữa sẽ thừa.",adjective:"Tính từ dùng để mô tả người hoặc vật. Ở đây từ cần điền mô tả hành động, không mô tả người hay vật.",adverb:"Trạng từ nói hành động được làm như thế nào (nhiều từ có đuôi -ly)."};
 const ROLEVI={subject:"Chủ ngữ",verb:"Động từ",object:"Tân ngữ"};
@@ -153,6 +153,7 @@ function sched(){
   S.timer=setTimeout(()=>interactive()?reveal():adv(),interactive()?5000:3200);
 }
 $("#sent").onclick=e=>{
+  if(e.target.closest(".vnext")){go(S.step+1);return}
   const tk=e.target.closest(".tk"),c=cur();if(!tk||tk.classList.contains("blank")||S.phase!=="lesson"||c.k!=="seg"||S.ok)return;
   const sg=tk.closest(".sg");if(!sg)return;
   if(sg.dataset.seg===c.seg.id){S.ok=true;S.rev.add(c.seg.id);paint();sched()}
@@ -162,7 +163,7 @@ $("#opts").onclick=e=>{
   const b=e.target.closest("[data-opt]");if(!b)return;const k=b.dataset.opt,q=S.q;
   if(S.phase==="pick"){
     prog[q.id]={ok:k===q.answer};save();
-    if(k===q.answer){S.phase="right";S.ok=true;paint()}else{S.bad.add(k);S.locked=true;paint();showBoom()}
+    if(k===q.answer){S.phase="right";S.ok=true;S.locked=true;paint();showCongrats()}else{S.bad.add(k);S.locked=true;paint();showBoom()}
   }else if(cur().k==="choose"){
     if(k===q.answer)reveal();
     else{S.bad.add(k);const oa=(S.ex.option_analysis||[]).find(o=>o.option===k);S.msg="Chưa đúng. "+(oa?oa.reason:"Hãy xem lại loại từ cần điền.");paint()}
@@ -184,6 +185,21 @@ const ST={vocab:"Từ vựng",seg:"Tách câu",blank:"Chỗ trống",opts:"So s�
 function stagesHTML(){
   const order=[],c=cur();S.steps.forEach(s=>{if(!order.includes(s.k))order.push(s.k)});
   return `<div class="stages">${order.map((k,n)=>`<span class="stg${k===c.k?" on":""}">${n+1}. ${ST[k]}</span>`).join("")}</div>`;
+}
+function showCongrats(){
+  let d=$("#congrats");
+  if(!d){
+    d=document.createElement("dialog");d.id="congrats";
+    d.innerHTML='<div class="confetti" aria-hidden="true"></div><div class="boom-fx" aria-hidden="true">🎉</div><h2>Chúc mừng bạn! Đúng ngay lần đầu luôn.</h2><p>Nhưng lỡ tay đoán mò thì coi như chưa qua — học lại ngay!</p><div class="row" style="justify-content:center"><button class="pri" id="own">Câu này tôi TỰ LÀM!</button><button id="guess">Tôi đoán mò :((</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener("cancel",e=>e.preventDefault());
+    d.querySelector("#own").onclick=()=>{d.close();S.locked=false;if(i<all().length-1){i++;load();paint();scrollTo(0,0)}else{finish()}};
+    d.querySelector("#guess").onclick=()=>{d.close();prog[S.q.id]={ok:false};save();S.locked=false;S.bad=new Set();S.ok=false;startLesson()};
+  }
+  const c=d.querySelector(".confetti"),cols=["#ffd84d","#ff6b6b","#4cc9f0","#6bd48a","#b983ff","#ff9f43"];c.innerHTML="";
+  for(let n=0;n<48;n++){const s=document.createElement("i");
+    s.style.cssText=`left:${Math.random()*100}%;background:${cols[n%cols.length]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.floor(Math.random()*360)}deg)`;c.appendChild(s)}
+  d.showModal();d.querySelector("#own").focus();
 }
 function showBoom(){
   let d=$("#boom");
