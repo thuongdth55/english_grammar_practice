@@ -68,3 +68,11 @@ dialog#congrats button{padding:10px 16px;font-size:16px}
 
 .vg .vn{background:var(--mark);color:#1b2a49;border-radius:4px;padding:0 3px}
 .sg.rev{color:var(--c)}
+
+.kw .vn{margin-bottom:5px}
+.vbk{display:none;align-self:stretch;height:6px;margin-bottom:1px;border:1px solid var(--mute);border-bottom:0;position:relative}
+.vbk::before{content:"";position:absolute;left:50%;top:-5px;height:4px;border-left:1px solid var(--mute)}
+
+.kw .vbk{display:block}
+.kw .wf{display:none}
+.kw .vg .vn{background:none;color:var(--gloss);padding:0}

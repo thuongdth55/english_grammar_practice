@@ -64,7 +64,7 @@ function paintSent(){
   tokens.forEach((t,k)=>{
     (op[k]||[]).forEach(s=>{const ask=L&&c.k==="seg"&&!S.ok&&c.seg.id!==undefined&&!s.blank;
       h+=`<span class="sg${S.rev.has(s.id)?" rev":""}${ask?" ask":""}" data-seg="${esc(s.id)}" style="--c:${rc(s.role)}">${s.id==="blank"?"":`<b class="lab">${esc(s.g.label||s.role)}</b>`}`});
-    if(gl[k])h+=`<span class="vg${gl[k].cur?" cur":""}"><span class="vn">${esc(gl[k].v.meaning)}${gl[k].v.word_form?" · "+esc(gl[k].v.word_form):""}</span><span class="vb">`;
+    if(gl[k])h+=`<span class="vg${gl[k].cur?" cur":""}"><span class="vn">${esc(gl[k].v.meaning)}${gl[k].v.word_form?`<span class="wf"> · ${esc(gl[k].v.word_form)}</span>`:""}</span><i class="vbk"></i><span class="vb">`;
     const txt=esc(q.question.slice(t.s,t.e));
     if(t.t==="space"||t.t==="punct")h+=txt;
     else if(t.t==="blank"){const w=S.filled||S.phase==="right"?S.cw:"";
@@ -74,7 +74,7 @@ function paintSent(){
     if(ge[k]){h+="</span></span>";if(ge[k].cur){h+='<button class="pri vnext">Next ▸</button>';S.vn=true}}
     (cl[k]||[]).forEach(()=>h+="</span>");
   });
-  $("#sent").innerHTML=h;
+  $("#sent").innerHTML=h;$("#sent").classList.toggle("kw",!(c&&c.k==="vocab"));
 }
 function paintVi(){
   const el=$("#vi"),c=cur(),show=S.phase==="lesson"&&c.k==="trans";el.hidden=!show;if(!show)return;
