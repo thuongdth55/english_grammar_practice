@@ -54,7 +54,7 @@ function paint(){
   const pv=$("#prev"),nx=$("#next");if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===list.length-1;
   $("#meta").textContent=`Đề ${q.test_id} · Câu ${q.rawId} (${i+1}/${list.length})`+(asArr(q.type).length?" · "+asArr(q.type).map(t=>TYPE_VI[t]||t).join(", "):"");
   $("#auto").textContent="Tự chạy: "+(S.auto?"Bật":"Tắt");$("#auto").classList.toggle("on",S.auto);
-  paintSent();paintVi();paintOpts();paintBox();
+  paintSent();paintVi();paintOpts();paintQ();paintBox();
 }
 function paintSent(){
   const {tokens,segs,q}=S,c=cur(),L=S.phase==="lesson",h0={};let h="";
@@ -107,7 +107,7 @@ function paintBox(){
     else h+=`<div class="good">Hoàn thành! Câu đã đầy đủ và bản dịch ở ngay dưới câu tiếng Anh.</div><div class="row" style="margin-top:8px"><button class="pri" id="nq">Câu tiếp</button><button id="again">Xem lại giải thích</button></div>`;
     if(c.k!=="trans")ctl=`<div class="row" style="margin-top:10px"><span class="mute">Bước ${S.step+1}/${N}</span><button class="pri" id="nx">${interactive()?"Xem đáp án":"Next"}</button></div>`;
   }
-  $("#box").innerHTML=h+ctl;$("#box").hidden=!!(S.phase==="lesson"&&S.vn);
+  $("#box").innerHTML=h+ctl;$("#box").hidden=!!(S.phase==="lesson"&&(S.vn||S.qshow));
 }
 const TIPS={noun:"Danh từ là tên của người, vật, sự việc (manager, résumé…). Chỗ trống này không phải tên gọi của ai hay cái gì.",verb:"Động từ chỉ hành động. Câu đã có động từ chính rồi, thêm một động từ nữa sẽ thừa.",adjective:"Tính từ dùng để mô tả người hoặc vật. Ở đây từ cần điền mô tả hành động, không mô tả người hay vật.",adverb:"Trạng từ nói hành động được làm như thế nào (nhiều từ có đuôi -ly)."};
 const ROLEVI={subject:"Chủ ngữ",verb:"Động từ",object:"Tân ngữ"};
@@ -186,6 +186,20 @@ function stagesHTML(){
   const order=[],c=cur();S.steps.forEach(s=>{if(!order.includes(s.k))order.push(s.k)});
   return `<div class="stages">${order.map((k,n)=>`<span class="stg${k===c.k?" on":""}">${n+1}. ${ST[k]}</span>`).join("")}</div>`;
 }
+const SEGTITLE={subject:"Xác định chủ ngữ",verb:"Xác định động từ chính",object:"Xác định tân ngữ"};
+function paintQ(){
+  const el=$("#qbox"),c=cur(),on=S.phase==="lesson"&&!!c&&c.k==="seg";
+  S.qshow=on;el.hidden=!on;if(!on)return;
+  const s=c.seg;
+  let h=`<div class="qt">${esc(SEGTITLE[s.role]||"Xác định thành phần khác trong câu")}</div><div class="qq">Chọn trong câu phần thể hiện “${esc(askText(s))}”</div>`;
+  if(S.ok)h+=`<div class="qa"><b>${esc(s.g.text)}</b> = ${esc(s.g.meaning)}. ${esc(s.g.description||"")}</div><button class="pri" id="qnext">Next ▸</button>`;
+  else{
+    if(S.msg)h+=`<div class="qa">${esc(S.msg)}</div>`;
+    if(S.tries>=2)h+=`<div class="qa">Gợi ý: ${esc(s.g.description||"")}</div>`;
+  }
+  el.innerHTML=h;
+}
+$("#qbox").onclick=e=>{if(e.target.id==="qnext")go(S.step+1)};
 function showCongrats(){
   let d=$("#congrats");
   if(!d){
