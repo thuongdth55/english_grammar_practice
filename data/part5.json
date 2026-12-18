@@ -181,7 +181,7 @@
                 "text": "The ------- antique shop in Pepper Valley",
                 "role": "subject",
                 "label": "S",
-                "meaning": "Cửa hàng đồ cổ cuối cùng ở Pepper Valley",
+                "meaning": "Cửa hàng đồ cổ ------- ở Pepper Valley",
                 "description": "Cho biết người hoặc sự vật được nói đến."
               },
               {
@@ -796,7 +796,7 @@
                 "role": "subject",
                 "label": "S",
                 "meaning": "Người quản lý tuyển dụng",
-                "description": "Cho biết người hoặc sự vật được nói đến."
+                "description": "Cho biết người được nói đến."
               },
               {
                 "id": "verb",
@@ -804,7 +804,7 @@
                 "role": "verb",
                 "label": "V",
                 "meaning": "đã xem xét",
-                "description": "Động từ hoặc cụm động từ chính của câu."
+                "description": "Động từ chính của câu."
               },
               {
                 "id": "blank_context",

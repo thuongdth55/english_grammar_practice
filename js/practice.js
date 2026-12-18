@@ -33,7 +33,7 @@ function buildSteps(){
   st.push({k:"opts"},{k:"choose"},{k:"trans"});return st;
 }
 const cur=()=>S.steps[S.step];
-const interactive=()=>{const c=cur();if(S.phase!=="lesson"||!c)return false;if(c.k==="blank")return !S.sOk;return(c.k==="seg"||c.k==="choose")&&!S.ok};
+const interactive=()=>{const c=cur();if(S.phase!=="lesson"||!c)return false;if(c.k==="blank")return !S.sOk;return(c.k==="seg"||c.k==="choose"||c.k==="opts")&&!S.ok};
 function askText(s){
   const vb=S.segs.find(x=>x.role==="verb");
   if(s.role==="subject")return"Ai / cái gì thực hiện hành động?";
@@ -85,7 +85,7 @@ function paintVi(){
   el.innerHTML=h+esc(tr.slice(p));
 }
 function paintOpts(){
-  const q=S.q,c=cur(),L=S.phase==="lesson",showD=L&&["opts","choose","trans"].includes(c.k);
+  const q=S.q,c=cur(),L=S.phase==="lesson",showD=L&&((c.k==="opts"&&S.ok)||c.k==="choose"||c.k==="trans");
   const can=S.phase==="pick"||(L&&c.k==="choose"&&!S.ok);
   $("#opts").innerHTML=Object.entries(q.options).map(([k,v])=>{
     const oa=(S.ex.option_analysis||[]).find(o=>o.option===k);let cl="opt";
@@ -111,9 +111,11 @@ function paintBox(){
 }
 const TIPS={noun:"Danh từ là tên của người, vật, sự việc (manager, résumé…). Chỗ trống này không phải tên gọi của ai hay cái gì.",verb:"Động từ chỉ hành động. Câu đã có động từ chính rồi, thêm một động từ nữa sẽ thừa.",adjective:"Tính từ dùng để mô tả người hoặc vật. Ở đây từ cần điền mô tả hành động, không mô tả người hay vật.",adverb:"Trạng từ nói hành động được làm như thế nào (nhiều từ có đuôi -ly)."};
 const ROLEVI={subject:"Chủ ngữ",verb:"Động từ",object:"Tân ngữ"};
-function blankStages(){
+const BLANKQ="Cần chọn loại từ nào để điền vào chỗ trống màu vàng?";
+function blankStages(){const r=blankStagesRaw(),ba=S.ex.blank_analysis||{};if(ba.checks&&ba.checks.length){const fm=(r.find(x=>x.fm)||{}).fm;return[{...r[0],q:BLANKQ,fm,last:true}]}return[{...r[r.length-1],q:BLANKQ}]}
+function blankStagesRaw(){
   const ba=S.ex.blank_analysis||{};
-  if(ba.checks)return ba.checks.map((c,n,ar)=>({q:c.q,ch:c.choices,a:c.answer,why:c.why,tips:c.hints,fm:c.formula,last:c.last||n===ar.length-1,tv:ba.required_type_vi||ba.required_type}));
+  if(ba.checks&&ba.checks.length)return ba.checks.map((c,n,ar)=>({q:c.q,ch:c.choices,a:c.answer,why:c.why,tips:c.hints,fm:c.formula,last:c.last||n===ar.length-1,tv:ba.required_type_vi||ba.required_type}));
   const bs=S.segs.find(s=>s.blank).g,rt=(ba.required_type||"").toLowerCase();
   const labs=[...new Set(S.segs.map(s=>s.g.label||s.role))],ty=[["noun","Danh từ"],["verb","Động từ"],["adjective","Tính từ"],["adverb","Trạng từ"]];
   if(!ty.some(x=>x[0]===rt))ty.push([rt,ba.required_type_vi||rt]);
@@ -188,10 +190,12 @@ function stagesHTML(){
 }
 const SEGTITLE={subject:"Xác định chủ ngữ",verb:"Xác định động từ chính",object:"Xác định tân ngữ"};
 function paintQ(){
-  const el=$("#qbox"),c=cur(),on=S.phase==="lesson"&&!!c&&c.k==="seg";
+  const el=$("#qbox"),c=cur(),on=S.phase==="lesson"&&!!c&&(c.k==="seg"||c.k==="blank"||c.k==="opts");
   S.qshow=on;el.hidden=!on;if(!on)return;
+  if(c.k==="blank"){el.innerHTML=blankQ();return}
+  if(c.k==="opts"){el.innerHTML=optsQ();return}
   const s=c.seg;
-  let h=`<div class="qt">${esc(SEGTITLE[s.role]||"Xác định thành phần khác trong câu")}</div><div class="qq">Chọn trong câu phần thể hiện “${esc(askText(s))}”</div>`;
+  let h=S.ok?"":`<div class="qt">${esc(SEGTITLE[s.role]||"Xác định thành phần khác trong câu")}</div><div class="qq">Chọn trong câu phần thể hiện “${esc(askText(s))}”</div>`;
   if(S.ok)h+=`<div class="qa"><b>${esc(s.g.text)}</b> = ${esc(s.g.meaning)}. ${esc(s.g.description||"")}</div><button class="pri" id="qnext">Next ▸</button>`;
   else{
     if(S.msg)h+=`<div class="qa">${esc(S.msg)}</div>`;
@@ -199,7 +203,21 @@ function paintQ(){
   }
   el.innerHTML=h;
 }
-$("#qbox").onclick=e=>{if(e.target.id==="qnext")go(S.step+1)};
+function optsQ(){
+  if(!S.ok)return `<div class="qt">So sánh các lựa chọn</div><div class="qq">Hãy so sánh nghĩa và từ loại của 4 đáp án bên dưới.</div><button class="pri" id="qreveal" style="margin-top:10px">Bạn đã xác định xong phần này chưa? Cùng xem kết quả nhé!</button>`;
+  return `<div class="qa">Nghĩa và từ loại đã hiện ngay dưới mỗi đáp án.</div><button class="pri" id="qnext">Next ▸</button>`;
+}
+function blankQ(){
+  const st=blankStages()[0];
+  let h=`<div class="qt">Xác định loại từ</div><div class="qq">${esc(BLANKQ)}</div><div class="row" style="margin-top:10px">${st.ch.map((c,k)=>`<button data-bc="${k}"${S.sOk?" disabled":""}${S.sOk&&k===st.a?' class="on"':""}>${esc(c)}</button>`).join("")}</div>`;
+  if(S.sOk){
+    h+=`<div class="qa good">Đúng rồi!</div><div class="qa">${esc(st.why||"")}</div>`;
+    if(st.fm)h+=`<div class="qa">Công thức của câu: <b>${esc(st.fm)}</b></div>`;
+    h+=`<button class="pri" id="qnext">Next ▸</button>`;
+  }else if(S.sm)h+=`<div class="qa">${esc(S.sm)}</div>`;
+  return h;
+}
+$("#qbox").onclick=e=>{const bc=e.target.closest("[data-bc]");if(bc){pickStage(+bc.dataset.bc);return}if(e.target.id==="qreveal"){S.ok=true;paint();sched();return}if(e.target.id==="qnext")go(S.step+1)};
 function showCongrats(){
   let d=$("#congrats");
   if(!d){
