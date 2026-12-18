@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luyện thi TOEIC – Chọn bài</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+<main>
+  <h1>Luyện thi TOEIC</h1>
+
+  <section class="card">
+    <label class="field">Phần thi
+      <select id="part"></select>
+    </label>
+    <div class="mute" id="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>Cách luyện</h2>
+    <div class="row">
+      <label class="radio"><input type="radio" name="mode" value="test" checked> Theo đề</label>
+      <label class="radio"><input type="radio" name="mode" value="type"> Theo dạng câu</label>
+    </div>
+    <div id="boxTests">
+      <p class="mute">Chọn một hoặc nhiều đề. Không chọn đề nào nghĩa là làm tất cả.</p>
+      <div class="chips" id="tests"></div>
+    </div>
+    <div id="boxTypes" hidden>
+      <p class="mute">Chọn một hoặc nhiều dạng câu. Không chọn dạng nào nghĩa là làm tất cả.</p>
+      <div class="chips" id="types"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Số câu và thứ tự</h2>
+    <div class="row">
+      <label class="field inline">Số câu <input type="number" id="count" min="1" value="20"></label>
+      <label class="radio"><input type="checkbox" id="all"> Làm tất cả</label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="radio"><input type="radio" name="order" value="seq" checked> Lần lượt</label>
+      <label class="radio"><input type="radio" name="order" value="random"> Ngẫu nhiên</label>
+    </div>
+  </section>
+
+  <div class="row go">
+    <button id="go" class="pri">Bắt đầu</button>
+    <span class="mute" id="avail"></span>
+  </div>
+</main>
+<script src="js/params.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

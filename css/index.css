@@ -1,0 +1,15 @@
+h1{font:600 24px "IBM Plex Sans",sans-serif;margin:8px 0 16px}
+h2{font:600 16px "IBM Plex Sans",sans-serif;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.mute{color:var(--mute);font-size:14px}
+.field{display:grid;gap:6px;font-weight:500}
+.field.inline{display:flex;align-items:center;gap:8px}
+select,input[type=number]{font:inherit;padding:7px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+input[type=number]{width:90px}
+select{max-width:100%}
+.radio{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;cursor:pointer;background:var(--bg)}
+.chip:has(input:checked){background:var(--mark);color:#1b2a49;border-color:var(--mark)}
+.go{margin-top:16px}
+.go button{padding:10px 26px;font-size:17px}

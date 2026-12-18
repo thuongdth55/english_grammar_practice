@@ -1,0 +1,18 @@
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2a49;--mute:#5d6b86;--line:#cfd6e2;--mark:#ffd84d;--ok:#1e8e5a;--okbg:#e3f4ec;--bad:#c8372d;--badbg:#fbe8e6;--subject:#2f6fd0;--verb:#c8372d;--object:#1e8e5a;--adverb:#b8800a;--other:#7a4fb5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a2b;--card:#1a2540;--ink:#e8edf7;--mute:#9aa8c4;--line:#33415f;--ok:#4cc98a;--okbg:#17382b;--bad:#ff7a70;--badbg:#401f1e;--subject:#6ea3f5;--verb:#ff8a80;--object:#4cc98a;--adverb:#e8b84a;--other:#b99af0}}
+:root[data-theme="dark"]{--bg:#121a2b;--card:#1a2540;--ink:#e8edf7;--mute:#9aa8c4;--line:#33415f;--ok:#4cc98a;--okbg:#17382b;--bad:#ff7a70;--badbg:#401f1e;--subject:#6ea3f5;--verb:#ff8a80;--object:#4cc98a;--adverb:#e8b84a;--other:#b99af0}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 16px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.top h1{font:600 18px "IBM Plex Sans";margin:0}.mute{color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:8px}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button.on{background:var(--mark);color:#1b2a49;border-color:var(--mark)}
+a.btn{display:inline-block;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:8px}
+a.btn:hover{border-color:var(--ink)}a.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a{color:var(--subject)}

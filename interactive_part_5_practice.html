@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOEIC Part 5 – Luyện tập</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/practice.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>TOEIC Part 5 · Luyện tập</h1>
+    <div class="mute" id="score"></div>
+  </div>
+  <div class="row" style="margin-bottom:12px">
+    <a class="btn" href="index.html">← Chọn bài khác</a>
+    <button id="prev">Câu trước</button>
+    <button id="next" class="pri">Câu sau</button>
+    <button id="reset">Làm lại từ đầu</button>
+  </div>
+  <div class="sheet">
+    <div class="row" style="justify-content:space-between">
+      <span class="mute" id="meta"></span>
+      <button id="auto">Tự chạy: Tắt</button>
+    </div>
+    <p class="q" id="sent"></p>
+    <p class="vi" id="vi" hidden></p>
+    <div class="box" id="box">Đang tải câu hỏi…</div>
+    <div class="opts" id="opts"></div>
+  </div>
+</main>
+<script src="js/params.js"></script>
+<script src="js/practice.js"></script>
+</body>
+</html>
