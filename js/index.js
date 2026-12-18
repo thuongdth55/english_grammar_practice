@@ -14,12 +14,11 @@ async function loadPart() {
   ALL = [];
   $("#msg").textContent = "Đang tải dữ liệu…";
   try {
-    const r = await fetch(cfg.data);
-    if (!r.ok) throw new Error(r.status);
-    ALL = flatten(await r.json()).filter(q => q.answer);
+    ALL = (await loadPartData(cfg)).filter(q => q.answer);
     $("#msg").textContent = "";
   } catch (e) {
-    $("#msg").textContent = "Không tải được " + cfg.data + ". Nếu mở file trực tiếp, hãy chạy server (python -m http.server) hoặc dùng GitHub Pages.";
+    console.error(e);
+    $("#msg").textContent = e.message;
   }
   st.tests.clear(); st.types.clear();
   renderChips(); update();

@@ -58,3 +58,18 @@ function selectQuestions(all, p) {
   const n = parseInt(p.count, 10);
   return n > 0 ? r.slice(0, n) : r;
 }
+
+/* Tải và đọc file dữ liệu của một Part; báo lỗi cụ thể (404, JSON sai cú pháp, sai cấu trúc) */
+async function loadPartData(cfg) {
+  const url = new URL(cfg.data, location.href).href;
+  let r;
+  try { r = await fetch(url, { cache: "no-store" }); }
+  catch (e) { throw new Error("Không kết nối được tới " + url + " (nếu mở bằng file:// hãy chạy server)."); }
+  if (!r.ok) throw new Error("HTTP " + r.status + " khi tải " + url + ". Kiểm tra tên file, thư mục và chữ hoa/thường.");
+  const text = (await r.text()).replace(/^\uFEFF/, "");
+  let data;
+  try { data = JSON.parse(text); }
+  catch (e) { throw new Error("File " + cfg.data + " có lỗi cú pháp JSON: " + e.message); }
+  try { return flatten(data); }
+  catch (e) { throw new Error("Dữ liệu " + cfg.data + " sai cấu trúc: " + e.message); }
+}

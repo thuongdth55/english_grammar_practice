@@ -185,10 +185,8 @@ function finish(){
 async function boot(){
   const p=getParams(),cfg=PARTS[p.part];
   if(!cfg||!cfg.ready){$("#box").textContent="Part này chưa có dữ liệu.";return}
-  try{
-    const r=await fetch(cfg.data);if(!r.ok)throw new Error(r.status);
-    QS=selectQuestions(flatten(await r.json()),p);
-  }catch(e){$("#box").textContent="Không tải được "+cfg.data+". Nếu mở file trực tiếp, hãy chạy server (python -m http.server) hoặc dùng GitHub Pages.";return}
+  try{QS=selectQuestions(await loadPartData(cfg),p)}
+  catch(e){console.error(e);$("#box").textContent=e.message;return}
   if(!QS.length){$("#box").innerHTML='Không có câu hỏi phù hợp. <a href="index.html">Chọn lại</a>';return}
   load();paint();
 }
