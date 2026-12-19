@@ -54,7 +54,7 @@ function paint(){
   const pv=$("#prev"),nx=$("#next");if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===list.length-1;
   $("#meta").textContent=`Đề ${q.test_id} · Câu ${q.rawId} (${i+1}/${list.length})`+(asArr(q.type).length?" · "+asArr(q.type).map(t=>TYPE_VI[t]||t).join(", "):"");
   $("#auto").textContent="Tự chạy: "+(S.auto?"Bật":"Tắt");$("#auto").classList.toggle("on",S.auto);
-  paintSent();paintVi();paintOpts();paintQ();paintBox();
+  paintSent();paintVi();paintOpts();paintQ();paintFoot();paintBox();
 }
 function paintSent(){
   const {tokens,segs,q}=S,c=cur(),L=S.phase==="lesson",h0={};let h="";
@@ -89,7 +89,7 @@ function paintOpts(){
   const can=S.phase==="pick"||(L&&c.k==="choose"&&!S.ok);
   $("#opts").innerHTML=Object.entries(q.options).map(([k,v])=>{
     const oa=(S.ex.option_analysis||[]).find(o=>o.option===k);let cl="opt";
-    if(k===q.answer&&(S.ok||S.phase==="right"||(L&&c.k==="trans")))cl+=" correct";else if(S.bad.has(k))cl+=" wrong";
+    
     return `<button class="${cl}" data-opt="${k}" ${can?"":"disabled"}><span class="bub">${k}</span><span>${esc(v)}${showD&&oa?`<span class="d">${esc(oa.meaning)}${pos(oa.word?oa:{word:v})?" · "+esc(pos({word:v,pos:oa.pos})):""}</span>`:""}</span></button>`}).join("");
 }
 function paintBox(){
@@ -104,10 +104,10 @@ function paintBox(){
       h+=`<div class="big">Chỗ trống trả lời câu hỏi: <b>“${esc(b.label||"")}”</b></div><div>${esc(b.description||"")}</div>${(ba.reasoning||[]).length?`<ul>${ba.reasoning.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}${ba.required_type?`<div style="margin-top:6px">Vậy cần một <b>${esc(ba.required_type_vi||ba.required_type)}</b>. ${esc(ba.required_type_explanation||"")}</div>`:""}`}
     else if(c.k==="opts")h+=`<div class="big">So sánh nghĩa và từ loại (đoán theo đuôi từ) của 4 lựa chọn bên dưới.</div>`;
     else if(c.k==="choose")h+=`<div class="big"><b>Theo bạn nên chọn đáp án nào?</b></div>${S.ok?`<div class="good">Đúng rồi!</div>`:`<div class="mute">Bấm một đáp án.</div>`}${S.msg?`<div>${esc(S.msg)}</div>`:""}`;
-    else h+=`<div class="good">Hoàn thành! Câu đã đầy đủ và bản dịch ở ngay dưới câu tiếng Anh.</div><div class="row" style="margin-top:8px"><button class="pri" id="nq">Câu tiếp</button><button id="again">Xem lại giải thích</button></div>`;
+    else h+="";
     if(c.k!=="trans")ctl=`<div class="row" style="margin-top:10px"><span class="mute">Bước ${S.step+1}/${N}</span><button class="pri" id="nx">${interactive()?"Xem đáp án":"Next"}</button></div>`;
   }
-  $("#box").innerHTML=h+ctl;$("#box").hidden=!!(S.phase==="lesson"&&(S.vn||S.qshow));
+  $("#box").innerHTML=h+ctl;$("#box").hidden=!!(S.phase==="lesson"&&(S.vn||S.qshow||c.k==="trans"));
 }
 const TIPS={noun:"Danh từ là tên của người, vật, sự việc (manager, résumé…). Chỗ trống này không phải tên gọi của ai hay cái gì.",verb:"Động từ chỉ hành động. Câu đã có động từ chính rồi, thêm một động từ nữa sẽ thừa.",adjective:"Tính từ dùng để mô tả người hoặc vật. Ở đây từ cần điền mô tả hành động, không mô tả người hay vật.",adverb:"Trạng từ nói hành động được làm như thế nào (nhiều từ có đuôi -ly)."};
 const ROLEVI={subject:"Chủ ngữ",verb:"Động từ",object:"Tân ngữ"};
@@ -190,10 +190,11 @@ function stagesHTML(){
 }
 const SEGTITLE={subject:"Xác định chủ ngữ",verb:"Xác định động từ chính",object:"Xác định tân ngữ"};
 function paintQ(){
-  const el=$("#qbox"),c=cur(),on=S.phase==="lesson"&&!!c&&(c.k==="seg"||c.k==="blank"||c.k==="opts");
+  const el=$("#qbox"),c=cur(),on=S.phase==="lesson"&&!!c&&(c.k==="seg"||c.k==="blank"||c.k==="opts"||c.k==="choose");
   S.qshow=on;el.hidden=!on;if(!on)return;
   if(c.k==="blank"){el.innerHTML=blankQ();return}
   if(c.k==="opts"){el.innerHTML=optsQ();return}
+  if(c.k==="choose"){el.innerHTML=chooseQ();return}
   const s=c.seg;
   let h=S.ok?"":`<div class="qt">${esc(SEGTITLE[s.role]||"Xác định thành phần khác trong câu")}</div><div class="qq">Chọn trong câu phần thể hiện “${esc(askText(s))}”</div>`;
   if(S.ok)h+=`<div class="qa"><b>${esc(s.g.text)}</b> = ${esc(s.g.meaning)}. ${esc(s.g.description||"")}</div><button class="pri" id="qnext">Next ▸</button>`;
@@ -202,6 +203,14 @@ function paintQ(){
     if(S.tries>=2)h+=`<div class="qa">Gợi ý: ${esc(s.g.description||"")}</div>`;
   }
   el.innerHTML=h;
+}
+function chooseQ(){
+  if(S.ok)return `<div class="qa good">Đúng rồi!</div><div class="qa">Đáp án là <b>${esc(S.q.answer)} – ${esc(S.q.options[S.q.answer])}</b>.</div><button class="pri" id="qnext">Next ▸</button>`;
+  return `<div class="qt">Chọn lại</div><div class="qq">Theo bạn, nên chọn đáp án nào?</div>${S.msg?`<div class="qa">${esc(S.msg)}</div>`:""}`;
+}
+function paintFoot(){
+  const c=cur(),on=S.phase==="lesson"&&!!c&&c.k==="trans",el=$("#foot");
+  el.hidden=!on;el.innerHTML=on?'<div class="row"><button class="pri" id="nq">Câu tiếp</button><button id="again">Xem lại giải thích</button></div>':"";
 }
 function optsQ(){
   if(!S.ok)return `<div class="qt">So sánh các lựa chọn</div><div class="qq">Hãy so sánh nghĩa và từ loại của 4 đáp án bên dưới.</div><button class="pri" id="qreveal" style="margin-top:10px">Bạn đã xác định xong phần này chưa? Cùng xem kết quả nhé!</button>`;
@@ -257,4 +266,5 @@ async function boot(){
   if(!QS.length){$("#box").innerHTML='Không có câu hỏi phù hợp. <a href="index.html">Chọn lại</a>';return}
   load();paint();
 }
+$("#foot").onclick=$("#box").onclick;
 boot();
