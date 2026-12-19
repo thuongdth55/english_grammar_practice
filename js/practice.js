@@ -195,6 +195,7 @@ function stagesHTML(){
   const order=[],c=cur();S.steps.forEach(s=>{if(!order.includes(s.k))order.push(s.k)});
   return `<div class="stages">${order.map((k,n)=>`<span class="stg${k===c.k?" on":""}">${n+1}. ${ST[k]}</span>`).join("")}</div>`;
 }
+
 const SEGTITLE={subject:"Xác định chủ ngữ",verb:"Xác định động từ chính",object:"Xác định tân ngữ"};
 function paintQ(){
   const el=$("#qbox"),c=cur(),on=S.phase==="lesson"&&!!c&&(c.k==="seg"||c.k==="blank"||c.k==="opts"||c.k==="choose");
