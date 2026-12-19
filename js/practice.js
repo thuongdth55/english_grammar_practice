@@ -54,7 +54,7 @@ function paint(){
   const pv=$("#prev"),nx=$("#next");if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===list.length-1;
   $("#meta").textContent=`Đề ${q.test_id} · Câu ${q.rawId} (${i+1}/${list.length})`+(asArr(q.type).length?" · "+asArr(q.type).map(t=>TYPE_VI[t]||t).join(", "):"");
   $("#auto").textContent="Tự chạy: "+(S.auto?"Bật":"Tắt");$("#auto").classList.toggle("on",S.auto);
-  paintSent();paintVi();paintOpts();paintQ();paintFoot();paintBox();audioAuto();
+  paintSent();paintVi();paintOpts();paintQ();paintFoot();paintBox();$("#back").hidden=!(S.phase==="lesson"&&S.step>0);audioAuto();
 }
 function paintSent(){
   const {tokens,segs,q}=S,c=cur(),L=S.phase==="lesson",h0={};let h="";
@@ -79,7 +79,14 @@ function paintSent(){
 function paintVi(){
   const el=$("#vi"),c=cur(),show=S.phase==="lesson"&&c.k==="trans";el.hidden=!show;if(!show)return;
   const tr=(S.ex.sentence_translation||{}).full||"",nt=norm(tr),rs=[];
-  S.segs.forEach(s=>{const k=nt.indexOf(norm(s.g.meaning||"\u0001"));if(k>=0&&!rs.some(r=>k<r.e&&k+s.g.meaning.length>r.s))rs.push({s:k,e:k+s.g.meaning.length,c:rc(s.role)})});
+  S.segs.forEach(s=>{
+    const m=s.g.meaning||"";if(!m)return;let k=nt.indexOf(norm(m)),len=m.length;
+    if(k<0&&/-{3,}/.test(m)){ /* meaning của cụm chứa chỗ trống: đoạn "-------" khớp với từ đã điền trong bản dịch */
+      const re=new RegExp(norm(m).split(/-{3,}/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("[^.,;]{1,40}?"));
+      const mm=re.exec(nt);if(mm){k=mm.index;len=mm[0].length}
+    }
+    if(k>=0&&!rs.some(r=>k<r.e&&k+len>r.s))rs.push({s:k,e:k+len,c:rc(s.role)});
+  });
   rs.sort((a,b)=>a.s-b.s);let h="",p=0;
   rs.forEach(r=>{h+=esc(tr.slice(p,r.s))+`<span style="--c:${r.c}">${esc(tr.slice(r.s,r.e))}</span>`;p=r.e});
   el.innerHTML=h+esc(tr.slice(p));
@@ -112,7 +119,7 @@ function paintBox(){
 const TIPS={noun:"Danh từ là tên của người, vật, sự việc (manager, résumé…). Chỗ trống này không phải tên gọi của ai hay cái gì.",verb:"Động từ chỉ hành động. Câu đã có động từ chính rồi, thêm một động từ nữa sẽ thừa.",adjective:"Tính từ dùng để mô tả người hoặc vật. Ở đây từ cần điền mô tả hành động, không mô tả người hay vật.",adverb:"Trạng từ nói hành động được làm như thế nào (nhiều từ có đuôi -ly)."};
 const ROLEVI={subject:"Chủ ngữ",verb:"Động từ",object:"Tân ngữ"};
 const BLANKQ="Cần chọn loại từ nào để điền vào chỗ trống màu vàng?";
-function blankStages(){const r=blankStagesRaw(),ba=S.ex.blank_analysis||{};if(ba.checks&&ba.checks.length){const fm=(r.find(x=>x.fm)||{}).fm;return[{...r[0],q:BLANKQ,fm,last:true}]}return[{...r[r.length-1],q:BLANKQ}]}
+function blankStages(){const r=blankStagesRaw(),ba=S.ex.blank_analysis||{};if(ba.checks&&ba.checks.length){const fm=(r.find(x=>x.fm)||{}).fm;return[{...r[0],fm,last:true}]}return[{...r[r.length-1]}]}
 function blankStagesRaw(){
   const ba=S.ex.blank_analysis||{};
   if(ba.checks&&ba.checks.length)return ba.checks.map((c,n,ar)=>({q:c.q,ch:c.choices,a:c.answer,why:c.why,tips:c.hints,fm:c.formula,last:c.last||n===ar.length-1,tv:ba.required_type_vi||ba.required_type}));
@@ -143,10 +150,10 @@ function blankHTML(){
   return h;
 }
 function startLesson(){S.phase="lesson";S.step=-1;S.steps=buildSteps();S.rev=new Set();S.seen=new Set();S.filled=false;go(0)}
-function go(n){
-  clearTimeout(S.timer);const p=cur();if(p&&p.k==="vocab"&&S.phase==="lesson")S.seen.add(p.vi);
+function go(n,back){
+  clearTimeout(S.timer);
   S.step=n;S.ok=false;S.tries=0;S.msg="";S.bs=0;S.sOk=false;S.sm="";
-  const c=cur();if(c.k==="trans")S.filled=true;
+  S.seen=new Set(S.steps.slice(0,n).filter(x=>x.k==="vocab").map(x=>x.vi));const c=cur();if(c.k==="trans")S.filled=true;if(back){S.ok=true;S.sOk=true;S.filled=c.k==="choose"||c.k==="trans"}
   paint();sched();
 }
 function reveal(){const c=cur();if(c.k==="blank")stageOk();else S.ok=true;if(c.k==="seg")S.rev.add(c.seg.id);if(c.k==="choose")S.filled=true;paint();sched()}
@@ -218,7 +225,7 @@ function optsQ(){
 }
 function blankQ(){
   const st=blankStages()[0];
-  let h=`<div class="qt">Xác định loại từ</div><div class="qq">${esc(BLANKQ)}</div><div class="row" style="margin-top:10px">${st.ch.map((c,k)=>`<button data-bc="${k}"${S.sOk?" disabled":""}${S.sOk&&k===st.a?' class="on"':""}>${esc(c)}</button>`).join("")}</div>`;
+  let h=`<div class="qt">Phân tích chỗ trống</div><div class="qq">${esc(st.q)}</div><div class="row" style="margin-top:10px">${st.ch.map((c,k)=>`<button data-bc="${k}"${S.sOk?" disabled":""}${S.sOk&&k===st.a?' class="on"':""}>${esc(c)}</button>`).join("")}</div>`;
   if(S.sOk){
     h+=`<div class="qa good">Đúng rồi!</div><div class="qa">${esc(st.why||"")}</div>`;
     if(st.fm)h+=`<div class="qa">Công thức của câu: <b>${esc(st.fm)}</b></div>`;
@@ -238,7 +245,7 @@ function splitLang(t){ /* văn bản tiếng Việt, đoạn tiếng Anh nằm t
   }
   if(p<t.length)out.push({t:t.slice(p),l:"vi"});return out;
 }
-const VI=t=>splitLang(clean(t)),EN=t=>[{t:clean(t),l:"en"}];
+const VI=t=>splitLang(clean(String(t||"").replace(/-{3,}|_{2,}/g," chỗ trống "))),EN=t=>[{t:clean(t),l:"en"}];
 function sayParts(parts){
   TTS.speak(parts);
   const n=$("#anote");if(n){const miss=TTS.supported&&!TTS.hasVi();n.hidden=!(S.audio&&(miss||!TTS.supported));
@@ -257,7 +264,7 @@ function buildSpeech(){
     else if(S.tries>0)p.push(...VI((S.msg||"")+" "+(S.tries>=2?"Gợi ý: "+(c.seg.g.description||""):"")));
     else p.push(...VI((SEGTITLE[c.seg.role]||"Xác định thành phần khác trong câu")+". Chọn trong câu phần thể hiện: "+askText(c.seg)));
   }else if(c.k==="blank"){const st=blankStages()[0];
-    p.push(...VI(S.sOk?"Đúng rồi! "+(st.why||""):S.sm||BLANKQ));
+    p.push(...VI(S.sOk?"Đúng rồi! "+(st.why||""):S.sm||st.q));
   }else if(c.k==="opts"){
     if(!S.ok)p.push(...VI("Hãy so sánh nghĩa và từ loại của 4 đáp án."));
     else Object.entries(q.options).forEach(([k,v])=>{const oa=(S.ex.option_analysis||[]).find(o=>o.option===k);
@@ -274,6 +281,7 @@ function audioAuto(){
   if(k===S.akey)return;S.akey=k;sayParts(buildSpeech());
 }
 function waitSpeech(fn){if(S.audio&&TTS.busy())S.timer=setTimeout(()=>waitSpeech(fn),400);else fn()}
+$("#back").onclick=()=>{if(S.phase==="lesson"&&S.step>0)go(S.step-1,true)};
 $("#audio").onclick=()=>{
   S.audio=!S.audio;const b=$("#audio");b.textContent="Âm thanh: "+(S.audio?"Bật":"Tắt");b.classList.toggle("on",S.audio);
   if(S.audio){S.akey="";audioAuto()}else{TTS.stop();$("#anote").hidden=true}

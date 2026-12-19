@@ -35,23 +35,15 @@
                 "role": "verb",
                 "label": "V",
                 "meaning": "sẽ diễn ra",
-                "description": "Động từ hoặc cụm động từ chính của câu."
+                "description": "Cụm động từ chính của câu."
               },
               {
                 "id": "blank_context",
                 "text": "at 6:00 p.m., ------- which attendees may ask questions.",
                 "role": "modifier",
-                "label": "Cụm chứa chỗ trống có vai trò gì?",
-                "meaning": "lúc 6 giờ tối,  thời điểm đó người tham dự có thể đặt câu hỏi.",
+                "label": "Cụm thông tin thêm",
+                "meaning": "lúc 6 giờ tối, ------- thời điểm đó người tham dự có thể đặt câu hỏi.",
                 "description": "Cụm này cho biết thêm thông tin về chủ thể, hành động hoặc mối quan hệ trong câu."
-              },
-              {
-                "id": "blank",
-                "text": "after",
-                "role": "preposition",
-                "label": "Từ/cụm từ cần điền là gì?",
-                "meaning": "sau",
-                "description": "Đáp án điền vào vị trí còn thiếu."
               }
             ]
           },
@@ -72,26 +64,10 @@
                 "hints": [
                   "",
                   "Cần xác định quan hệ giữa hai phần câu.",
-                  "Cần xem chỗ trống có đang mô tả danh từ không.",
-                  "Cần xem chỗ trống bổ nghĩa cho động từ hay tính từ."
+                  "Chỗ trống có đang mô tả danh từ không?",
+                  "Chỗ trống có đang bổ nghĩa cho động từ hay tính từ không?"
                 ],
-                "why": "Xác định chức năng của chỗ trống trước khi nhìn nghĩa từng đáp án."
-              },
-              {
-                "q": "Đáp án nào vừa đúng chức năng vừa hợp nghĩa toàn câu?",
-                "choices": [
-                  "sau",
-                  "Một nghĩa khác không khớp cấu trúc câu",
-                  "Một nghĩa không phù hợp với nội dung câu"
-                ],
-                "answer": 0,
-                "hints": [
-                  "",
-                  "Nghĩa này không khớp thông tin câu đang diễn đạt.",
-                  "Nghĩa này không khớp thông tin câu đang diễn đạt."
-                ],
-                "why": "Đáp án B (after) có nghĩa “sau”, phù hợp với câu.",
-                "formula": "Vị trí chỗ trống cần giới từ phù hợp ngữ cảnh."
+                "why": "Tiếp theo hãy chọn đáp án phù hợp về nghĩa và từ loại"
               }
             ]
           },
@@ -190,7 +166,7 @@
                 "role": "verb",
                 "label": "V",
                 "meaning": "sẽ đóng cửa",
-                "description": "Động từ hoặc cụm động từ chính của câu."
+                "description": "Cụm động từ chính của câu."
               },
               {
                 "id": "complement",
@@ -199,14 +175,6 @@
                 "label": "Thông tin bổ sung",
                 "meaning": "vào tháng tới.",
                 "description": "Bổ sung thông tin về hành động, thời gian, địa điểm hoặc mục đích."
-              },
-              {
-                "id": "blank",
-                "text": "last",
-                "role": "adjective",
-                "label": "Từ/cụm từ cần điền là gì?",
-                "meaning": "cuối cùng",
-                "description": "Đáp án điền vào vị trí còn thiếu."
               }
             ]
           },
@@ -216,7 +184,7 @@
             "required_type_explanation": "Vị trí này cần tính từ; cần xét cấu trúc câu và ý nghĩa để chọn đúng đáp án.",
             "checks": [
               {
-                "q": "Nhìn vị trí chỗ trống, câu đang cần thành phần nào?",
+                "q": "Cần chọn loại từ nào để điền vào chỗ trống màu vàng?",
                 "choices": [
                   "Danh từ",
                   "Động từ",
@@ -225,28 +193,12 @@
                 ],
                 "answer": 2,
                 "hints": [
-                  "Hãy xem từ cần điền đứng trước hay sau cụm nào.",
-                  "Cần xác định quan hệ giữa hai phần câu.",
+                  "Sai. Hãy xem lại trước và sau chỗ trống có những loại từ gì. 'The' là mạo từ, 'antique shop' là danh từ -> thông thường là không cần thêm 1 danh từ nữa.",
+                  "Sai. Chỗ trống không thuộc khối V và câu đã có động từ chính rồi.",
                   "",
-                  "Cần xem chỗ trống bổ nghĩa cho động từ hay tính từ."
+                  "Sai. Đằng sau chỗ trống không phải tính từ/ động từ/ trạng từ khác."
                 ],
-                "why": "Xác định chức năng của chỗ trống trước khi nhìn nghĩa từng đáp án."
-              },
-              {
-                "q": "Đáp án nào vừa đúng chức năng vừa hợp nghĩa toàn câu?",
-                "choices": [
-                  "cuối cùng",
-                  "Một nghĩa khác không khớp cấu trúc câu",
-                  "Một nghĩa không phù hợp với nội dung câu"
-                ],
-                "answer": 0,
-                "hints": [
-                  "",
-                  "Nghĩa này không khớp thông tin câu đang diễn đạt.",
-                  "Nghĩa này không khớp thông tin câu đang diễn đạt."
-                ],
-                "why": "Đáp án A (last) có nghĩa “cuối cùng”, phù hợp với câu.",
-                "formula": "Vị trí chỗ trống cần tính từ phù hợp ngữ cảnh."
+                "why": "Tiếp theo hãy chọn đáp án là tính từ và phù hợp về nghĩa."
               }
             ]
           },
@@ -344,20 +296,12 @@
                 "description": "Động từ hoặc cụm động từ chính của câu."
               },
               {
-                "id": "blank_context",
+                "id": "object",
                 "text": "an online status ------- about the ongoing bridge construction project.",
-                "role": "modifier",
-                "label": "Cụm chứa chỗ trống có vai trò gì?",
-                "meaning": "thông tin  trực tuyến về tình hình dự án xây dựng cây cầu đang diễn ra.",
-                "description": "Cụm này cho biết thêm thông tin về chủ thể, hành động hoặc mối quan hệ trong câu."
-              },
-              {
-                "id": "blank",
-                "text": "update",
-                "role": "noun",
-                "label": "Từ/cụm từ cần điền là gì?",
-                "meaning": "cập nhật",
-                "description": "Đáp án điền vào vị trí còn thiếu."
+                "role": "object",
+                "label": "O",
+                "meaning": "thông tin ------- trực tuyến về tình hình dự án xây dựng cây cầu đang diễn ra.",
+                "description": "Cụm này cho biết đối tượng, nội dung hoặc sự việc được nhắc đến hay chịu sự chi phối trong câu."
               }
             ]
           },

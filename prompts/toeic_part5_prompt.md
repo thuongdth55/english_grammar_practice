@@ -103,7 +103,7 @@ Quy tắc tách:
 - Các segment sắp xếp theo thứ tự xuất hiện trong câu, không chồng lấn, TRỪ ngoại lệ lồng nhau bên dưới.
 - Luôn có segment cho chủ ngữ, động từ chính, và tân ngữ/bổ ngữ nếu câu có. Nếu có mệnh đề phụ (quan hệ, trạng ngữ), tách thành segment riêng.
 - Chỗ trống PHẢI có segment riêng: `text` = ĐÁP ÁN ĐÚNG (từ hoặc cụm đúng như trong options), `role` = chức năng của chỗ trống.
-- NGOẠI LỆ LỒNG NHAU: nếu chỗ trống nằm trong một cụm lớn hơn (ví dụ "The ------- antique shop in Pepper Valley", "with any -------"), tạo 2 segment: segment cha có `text` giữ NGUYÊN VĂN cụm đó, kể cả chuỗi "-------" đúng số dấu gạch như trong `question`; segment con của chỗ trống có `text` = đáp án đúng. Liệt kê cha trước, con sau.
+- NGOẠI LỆ LỒNG NHAU: nếu chỗ trống nằm trong một cụm lớn hơn (ví dụ "The ------- antique shop in Pepper Valley", "with any -------"), tạo 2 segment: segment cha có `text` giữ NGUYÊN VĂN cụm đó, kể cả chuỗi "-------" đúng số dấu gạch như trong `question`; segment con của chỗ trống có `text` = đáp án đúng. Liệt kê cha trước, con sau. `meaning` của segment cha KHÔNG được chứa chuỗi “-------”: phải copy nguyên văn từ bản dịch đã điền đáp án.
 - Không tách quá nhỏ. Thường 3–6 segment cho một câu.
 
 ### 3.3. blank_analysis
