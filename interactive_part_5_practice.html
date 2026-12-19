@@ -25,8 +25,9 @@
   <div class="sheet">
     <div class="row" style="justify-content:space-between">
       <span class="mute" id="meta"></span>
-      <button id="auto">Tự chạy: Tắt</button>
+      <span class="row"><button id="audio">Âm thanh: Tắt</button><button id="auto">Tự chạy: Tắt</button></span>
     </div>
+    <div class="mute" id="anote" hidden></div>
     <div class="box" id="box">Đang tải câu hỏi…</div>
     <p class="q" id="sent"></p>
     <p class="vi" id="vi" hidden></p>
@@ -36,6 +37,7 @@
   </div>
 </main>
 <script src="js/params.js"></script>
+<script src="js/tts.js"></script>
 <script src="js/practice.js"></script>
 </body>
 </html>

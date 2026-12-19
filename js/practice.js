@@ -3,7 +3,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const norm=s=>[...s].map(c=>(c==="’"||c==="‘"?"'":c).normalize("NFD")[0].toLowerCase()).join("");
 const ROLE={subject:"var(--subject)",verb:"var(--verb)",object:"var(--object)",adverb:"var(--adverb)",modifier:"var(--adverb)"};
 const rc=r=>ROLE[r]||"var(--other)";
-let extra=[],prog={},i=0,S={auto:false};
+let extra=[],prog={},i=0,S={auto:false,audio:false};
 const save=()=>{};
 let QS=[];const all=()=>QS;
 
@@ -22,7 +22,7 @@ function load(){
   });
   segs.sort((x,y)=>x.a-y.a||y.b-x.b);
   const voc=ex.vocabulary||[],vr=voc.map(v=>{const k=nt.indexOf(norm(v.word));return k<0?null:rng(k,k+v.word.length)});
-  S={...S,q,ex,tokens,segs,voc,vr,bi,cw,phase:"pick",steps:[],step:0,ok:false,tries:0,msg:"",rev:new Set(),seen:new Set(),bad:new Set(),filled:false,banner:false};
+  S={...S,akey:"",q,ex,tokens,segs,voc,vr,bi,cw,phase:"pick",steps:[],step:0,ok:false,tries:0,msg:"",rev:new Set(),seen:new Set(),bad:new Set(),filled:false,banner:false};
 }
 const rank=r=>{const k=["subject","verb","object"].indexOf(r);return k<0?9:k};
 function buildSteps(){
@@ -54,7 +54,7 @@ function paint(){
   const pv=$("#prev"),nx=$("#next");if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===list.length-1;
   $("#meta").textContent=`Đề ${q.test_id} · Câu ${q.rawId} (${i+1}/${list.length})`+(asArr(q.type).length?" · "+asArr(q.type).map(t=>TYPE_VI[t]||t).join(", "):"");
   $("#auto").textContent="Tự chạy: "+(S.auto?"Bật":"Tắt");$("#auto").classList.toggle("on",S.auto);
-  paintSent();paintVi();paintOpts();paintQ();paintFoot();paintBox();
+  paintSent();paintVi();paintOpts();paintQ();paintFoot();paintBox();audioAuto();
 }
 function paintSent(){
   const {tokens,segs,q}=S,c=cur(),L=S.phase==="lesson",h0={};let h="";
@@ -94,7 +94,7 @@ function paintOpts(){
 }
 function paintBox(){
   const c=cur(),L=S.phase==="lesson",N=S.steps.length;let h="",ctl="";
-  if(S.phase==="pick")h=`<div class="big"><b>Đọc câu bên dưới và chọn đáp án đúng cho chỗ trống.</b></div><div class="mute">Nếu chọn sai, bạn sẽ được hướng dẫn phân tích từng bước.</div>`;
+  if(S.phase==="pick")h=i>0?"":`<div class="big"><b>Đọc câu bên dưới và chọn đáp án đúng cho chỗ trống.</b></div><div class="mute">Nếu chọn sai, bạn sẽ được hướng dẫn phân tích từng bước.</div>`;
   else if(S.phase==="right")h=`<div class="big"><b>Bạn có cần giải thích không?</b></div><div class="row" style="margin-top:8px"><button class="pri" id="yes">Có, giải thích</button><button id="no">Không, câu tiếp</button></div>`;
   else{
     h+=stagesHTML();
@@ -107,7 +107,7 @@ function paintBox(){
     else h+="";
     if(c.k!=="trans")ctl=`<div class="row" style="margin-top:10px"><span class="mute">Bước ${S.step+1}/${N}</span><button class="pri" id="nx">${interactive()?"Xem đáp án":"Next"}</button></div>`;
   }
-  $("#box").innerHTML=h+ctl;$("#box").hidden=!!(S.phase==="lesson"&&(S.vn||S.qshow||c.k==="trans"));
+  $("#box").innerHTML=h+ctl;$("#box").hidden=!!((S.phase==="lesson"&&(S.vn||S.qshow||c.k==="trans"))||(S.phase==="pick"&&i>0));
 }
 const TIPS={noun:"Danh từ là tên của người, vật, sự việc (manager, résumé…). Chỗ trống này không phải tên gọi của ai hay cái gì.",verb:"Động từ chỉ hành động. Câu đã có động từ chính rồi, thêm một động từ nữa sẽ thừa.",adjective:"Tính từ dùng để mô tả người hoặc vật. Ở đây từ cần điền mô tả hành động, không mô tả người hay vật.",adverb:"Trạng từ nói hành động được làm như thế nào (nhiều từ có đuôi -ly)."};
 const ROLEVI={subject:"Chủ ngữ",verb:"Động từ",object:"Tân ngữ"};
@@ -152,7 +152,7 @@ function go(n){
 function reveal(){const c=cur();if(c.k==="blank")stageOk();else S.ok=true;if(c.k==="seg")S.rev.add(c.seg.id);if(c.k==="choose")S.filled=true;paint();sched()}
 function sched(){
   clearTimeout(S.timer);if(!S.auto||S.phase!=="lesson"||cur().k==="trans")return;
-  S.timer=setTimeout(()=>interactive()?reveal():adv(),interactive()?5000:3200);
+  S.timer=setTimeout(()=>waitSpeech(()=>interactive()?reveal():adv()),interactive()?5000:3200);
 }
 $("#sent").onclick=e=>{
   if(e.target.closest(".vnext")){go(S.step+1);return}
@@ -227,6 +227,57 @@ function blankQ(){
   return h;
 }
 $("#qbox").onclick=e=>{const bc=e.target.closest("[data-bc]");if(bc){pickStage(+bc.dataset.bc);return}if(e.target.id==="qreveal"){S.ok=true;paint();sched();return}if(e.target.id==="qnext")go(S.step+1)};
+/* ===== Âm thanh (TTS) ===== */
+const clean=t=>String(t||"").replace(/-{3,}|_{2,}/g," blank ").replace(/[\[\]*→+=]/g," ").replace(/\s+/g," ").trim();
+function splitLang(t){ /* văn bản tiếng Việt, đoạn tiếng Anh nằm trong “ ” sẽ đọc bằng giọng Anh */
+  const out=[],re=/[“"]([^“”"]+)[”"]/g;let p=0,m;
+  while(m=re.exec(t)){
+    const en=/^[\x20-\x7E’‘]+$/.test(m[1])&&/[A-Za-z]/.test(m[1])&&!/\?/.test(m[1]);
+    if(m.index>p)out.push({t:t.slice(p,m.index),l:"vi"});
+    out.push({t:m[1],l:en?"en":"vi"});p=m.index+m[0].length;
+  }
+  if(p<t.length)out.push({t:t.slice(p),l:"vi"});return out;
+}
+const VI=t=>splitLang(clean(t)),EN=t=>[{t:clean(t),l:"en"}];
+function sayParts(parts){
+  TTS.speak(parts);
+  const n=$("#anote");if(n){const miss=TTS.supported&&!TTS.hasVi();n.hidden=!(S.audio&&(miss||!TTS.supported));
+    n.textContent=!TTS.supported?"Trình duyệt này không hỗ trợ đọc văn bản.":"Thiết bị chưa có giọng tiếng Việt, chỉ đọc phần tiếng Anh. Hãy cài giọng Vietnamese trong cài đặt hệ thống."}
+}
+function buildSpeech(){
+  const q=S.q,c=cur(),p=[];
+  if(S.phase==="pick"){
+    if(i===0)p.push(...VI("Đọc câu và chọn đáp án đúng cho chỗ trống. Nếu chọn sai, bạn sẽ được hướng dẫn từng bước."));
+    p.push(...EN(q.question));Object.entries(q.options).forEach(([k,v])=>p.push(...EN(k+". "+v)));return p;
+  }
+  if(S.phase!=="lesson"||!c)return p;
+  if(c.k==="vocab")p.push(...EN(c.v.word),...VI(c.v.meaning+(c.v.word_form?". "+c.v.word_form:"")));
+  else if(c.k==="seg"){
+    if(S.ok)p.push(...EN(c.seg.g.text),...VI(c.seg.g.meaning+". "+(c.seg.g.description||"")));
+    else if(S.tries>0)p.push(...VI((S.msg||"")+" "+(S.tries>=2?"Gợi ý: "+(c.seg.g.description||""):"")));
+    else p.push(...VI((SEGTITLE[c.seg.role]||"Xác định thành phần khác trong câu")+". Chọn trong câu phần thể hiện: "+askText(c.seg)));
+  }else if(c.k==="blank"){const st=blankStages()[0];
+    p.push(...VI(S.sOk?"Đúng rồi! "+(st.why||""):S.sm||BLANKQ));
+  }else if(c.k==="opts"){
+    if(!S.ok)p.push(...VI("Hãy so sánh nghĩa và từ loại của 4 đáp án."));
+    else Object.entries(q.options).forEach(([k,v])=>{const oa=(S.ex.option_analysis||[]).find(o=>o.option===k);
+      p.push(...EN(v),...VI(oa?oa.meaning+". "+pos({word:v,pos:oa.pos}):""))});
+  }else if(c.k==="choose"){
+    if(S.ok)p.push(...VI("Đúng rồi! Đáp án là"),...EN(q.answer+". "+q.options[q.answer]));
+    else p.push(...VI(S.msg||"Theo bạn, nên chọn đáp án nào?"));
+  }else if(c.k==="trans")p.push(...VI((S.ex.sentence_translation||{}).full||""));
+  return p;
+}
+function audioAuto(){
+  if(!S.audio)return;
+  const k=[S.q.id,S.phase,S.step,S.ok,S.sOk,S.tries,S.msg,S.sm].join("|");
+  if(k===S.akey)return;S.akey=k;sayParts(buildSpeech());
+}
+function waitSpeech(fn){if(S.audio&&TTS.busy())S.timer=setTimeout(()=>waitSpeech(fn),400);else fn()}
+$("#audio").onclick=()=>{
+  S.audio=!S.audio;const b=$("#audio");b.textContent="Âm thanh: "+(S.audio?"Bật":"Tắt");b.classList.toggle("on",S.audio);
+  if(S.audio){S.akey="";audioAuto()}else{TTS.stop();$("#anote").hidden=true}
+};
 function showCongrats(){
   let d=$("#congrats");
   if(!d){
@@ -241,6 +292,7 @@ function showCongrats(){
   for(let n=0;n<48;n++){const s=document.createElement("i");
     s.style.cssText=`left:${Math.random()*100}%;background:${cols[n%cols.length]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.floor(Math.random()*360)}deg)`;c.appendChild(s)}
   d.showModal();d.querySelector("#own").focus();
+  if(S.audio)sayParts(VI("Chúc mừng bạn! Đúng ngay lần đầu luôn. Nhưng lỡ tay đoán mò thì coi như chưa qua, học lại ngay!"));
 }
 function showBoom(){
   let d=$("#boom");
@@ -252,6 +304,7 @@ function showBoom(){
     d.querySelector("#ready").onclick=()=>{d.close();S.locked=false;startLesson()};
   }
   d.showModal();d.querySelector("#ready").focus();
+  if(S.audio)sayParts(VI("Sai rồi, hãy lấy giấy bút ra học bài này ngay! Bạn sẵn sàng chưa?"));
 }
 function finish(){
   clearTimeout(S.timer);
