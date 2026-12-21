@@ -29,7 +29,7 @@ function buildSteps(){
   const {q,segs,voc,vr}=S,ow=Object.values(q.options).map(norm),st=[];
   voc.map((v,vi)=>({k:"vocab",v,vi,r:vr[vi]})).filter(x=>x.r&&!ow.includes(norm(x.v.word))).sort((a,b)=>a.r[0]-b.r[0]).forEach(x=>st.push(x));
   segs.filter(s=>!s.blank).sort((a,b)=>rank(a.role)-rank(b.role)).forEach(s=>st.push({k:"seg",seg:s}));
-  if(segs.some(s=>s.blank))st.push({k:"blank"});
+  {const ba=S.ex.blank_analysis||{};if(S.bi>=0&&((ba.checks&&ba.checks.length)||ba.required_type))st.push({k:"blank"})}
   st.push({k:"opts"},{k:"choose"},{k:"trans"});return st;
 }
 const cur=()=>S.steps[S.step];
@@ -107,7 +107,7 @@ function paintBox(){
     h+=stagesHTML();
     if(c.k==="vocab"){const vs=S.steps.filter(x=>x.k==="vocab");h+=`<div class="big">Từ vựng ${vs.indexOf(c)+1}/${vs.length}: nghĩa hiện ngay phía trên từ đang tô vàng trong câu.</div>`}
     else if(c.k==="seg")h+=`<div class="big"><b>${esc(askText(c.seg))}</b></div>`+(S.ok?`<div style="margin-top:6px"><b>${esc(c.seg.g.text)}</b> = ${esc(c.seg.g.meaning)}. ${esc(c.seg.g.description||"")}</div>`:`<div class="mute">Bấm vào phần trả lời trong câu ở bên dưới.${S.tries>=2?" Gợi ý: "+esc(c.seg.g.description||""):""}</div>${S.msg?`<div>${esc(S.msg)}</div>`:""}`);
-    else if(c.k==="blank"){h+=blankHTML()}else if(c.k==="x"){const b=S.segs.find(s=>s.blank).g,ba=S.ex.blank_analysis||{};
+    else if(c.k==="blank"){h+=""}else if(c.k==="x"){const b=S.segs.find(s=>s.blank).g,ba=S.ex.blank_analysis||{};
       h+=`<div class="big">Chỗ trống trả lời câu hỏi: <b>“${esc(b.label||"")}”</b></div><div>${esc(b.description||"")}</div>${(ba.reasoning||[]).length?`<ul>${ba.reasoning.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}${ba.required_type?`<div style="margin-top:6px">Vậy cần một <b>${esc(ba.required_type_vi||ba.required_type)}</b>. ${esc(ba.required_type_explanation||"")}</div>`:""}`}
     else if(c.k==="opts")h+=`<div class="big">So sánh nghĩa và từ loại (đoán theo đuôi từ) của 4 lựa chọn bên dưới.</div>`;
     else if(c.k==="choose")h+=`<div class="big"><b>Theo bạn nên chọn đáp án nào?</b></div>${S.ok?`<div class="good">Đúng rồi!</div>`:`<div class="mute">Bấm một đáp án.</div>`}${S.msg?`<div>${esc(S.msg)}</div>`:""}`;
@@ -123,17 +123,17 @@ function blankStages(){const r=blankStagesRaw(),ba=S.ex.blank_analysis||{};if(ba
 function blankStagesRaw(){
   const ba=S.ex.blank_analysis||{};
   if(ba.checks&&ba.checks.length)return ba.checks.map((c,n,ar)=>({q:c.q,ch:c.choices,a:c.answer,why:c.why,tips:c.hints,fm:c.formula,last:c.last||n===ar.length-1,tv:ba.required_type_vi||ba.required_type}));
-  const bs=S.segs.find(s=>s.blank).g,rt=(ba.required_type||"").toLowerCase();
+  const bs=(S.segs.find(s=>s.blank)||{g:{}}).g,rt=(ba.required_type||"").toLowerCase();
   const labs=[...new Set(S.segs.map(s=>s.g.label||s.role))],ty=[["noun","Danh từ"],["verb","Động từ"],["adjective","Tính từ"],["adverb","Trạng từ"]];
   if(!ty.some(x=>x[0]===rt))ty.push([rt,ba.required_type_vi||rt]);
   const need=["noun","verb"].includes(rt);
   return[
    {q:"Thử bỏ chỗ trống đi. Câu còn đủ người làm, việc làm và đối tượng chưa?",ch:["Đã đủ","Còn thiếu"],a:need?1:0,why:need?"Câu còn thiếu một phần chính, nên từ cần điền phải là phần chính đó.":"Câu đã đủ ý rồi. Vậy từ cần điền chỉ là từ thêm vào để nói rõ hơn."},
    {q:"Từ cần điền sẽ trả lời câu hỏi nào?",ch:labs,a:labs.indexOf(bs.label||bs.role),why:bs.description||""},
-   {q:`Từ trả lời “${bs.label||""}” thuộc loại từ nào?`,ch:ty.map(x=>x[1]),a:ty.findIndex(x=>x[0]===rt),why:ba.required_type_explanation||"",tips:ty.map(x=>TIPS[x[0]]||""),last:true,tv:ba.required_type_vi||rt}
+   {q:bs.label?`Từ trả lời “${bs.label}” thuộc loại từ nào?`:"Chỗ trống cần loại từ nào?",ch:ty.map(x=>x[1]),a:ty.findIndex(x=>x[0]===rt),why:ba.required_type_explanation||"",tips:ty.map(x=>TIPS[x[0]]||""),last:true,tv:ba.required_type_vi||rt}
   ];
 }
-function stageOk(){S.sOk=true;S.sm="";const st=blankStages()[S.bs];if(st.last)S.rev.add(S.segs.find(s=>s.blank).id)}
+function stageOk(){S.sOk=true;S.sm="";const st=blankStages()[S.bs];const bsg=S.segs.find(s=>s.blank);if(st.last&&bsg)S.rev.add(bsg.id)}
 function pickStage(k){
   const st=blankStages()[S.bs];if(S.sOk)return;
   if(k===st.a)stageOk();else S.sm=st.tips&&st.tips[k]?"Chưa đúng. "+st.tips[k]:"Chưa đúng, đọc lại câu hỏi rồi thử lại.";
@@ -195,7 +195,6 @@ function stagesHTML(){
   const order=[],c=cur();S.steps.forEach(s=>{if(!order.includes(s.k))order.push(s.k)});
   return `<div class="stages">${order.map((k,n)=>`<span class="stg${k===c.k?" on":""}">${n+1}. ${ST[k]}</span>`).join("")}</div>`;
 }
-
 const SEGTITLE={subject:"Xác định chủ ngữ",verb:"Xác định động từ chính",object:"Xác định tân ngữ"};
 function paintQ(){
   const el=$("#qbox"),c=cur(),on=S.phase==="lesson"&&!!c&&(c.k==="seg"||c.k==="blank"||c.k==="opts"||c.k==="choose");
@@ -301,7 +300,12 @@ function showCongrats(){
   for(let n=0;n<48;n++){const s=document.createElement("i");
     s.style.cssText=`left:${Math.random()*100}%;background:${cols[n%cols.length]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.floor(Math.random()*360)}deg)`;c.appendChild(s)}
   d.showModal();d.querySelector("#own").focus();
-  if(S.audio)sayParts(VI("Chúc mừng bạn! Đúng ngay lần đầu luôn. Nhưng lỡ tay đoán mò thì coi như chưa qua, học lại ngay!"));
+  if(S.audio)sayParts([
+    {t:"Chúc mừng bạn!",l:"vi",rate:1.15,pitch:1.9},
+    {t:"Đúng ngay lần đầu luôn!",l:"vi",rate:1.3,pitch:2},
+    {t:"Nhưng lỡ tay đoán mò thì coi như chưa qua.",l:"vi",rate:.9,pitch:.7},
+    {t:"Học lại ngay!",l:"vi",rate:1.25,pitch:1.5}
+  ]);
 }
 function showBoom(){
   let d=$("#boom");
@@ -313,7 +317,11 @@ function showBoom(){
     d.querySelector("#ready").onclick=()=>{d.close();S.locked=false;startLesson()};
   }
   d.showModal();d.querySelector("#ready").focus();
-  if(S.audio)sayParts(VI("Sai rồi, hãy lấy giấy bút ra học bài này ngay! Bạn sẵn sàng chưa?"));
+  if(S.audio)sayParts([
+    {t:"Sai rồi!",l:"vi",rate:.7,pitch:.3},
+    {t:"Hãy lấy giấy bút ra học bài này ngay!",l:"vi",rate:1.3,pitch:1.6},
+    {t:"Bạn sẵn sàng chưa?",l:"vi",rate:.75,pitch:.4}
+  ]);
 }
 function finish(){
   clearTimeout(S.timer);

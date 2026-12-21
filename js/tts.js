@@ -27,7 +27,7 @@ const TTS = (() => {
           const v = voice[p.l], t = p.t && p.t.trim();
           if (!v || !t) return;
           const u = new SpeechSynthesisUtterance(t);
-          u.voice = v; u.lang = v.lang; u.rate = p.l === "vi" ? 1 : 0.95;
+          u.voice = v; u.lang = v.lang; u.rate = p.rate || (p.l === "vi" ? 1 : 0.95); u.pitch = p.pitch ?? 1; u.volume = p.vol ?? 1;
           speechSynthesis.speak(u);
         });
       }, 80);
