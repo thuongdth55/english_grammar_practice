@@ -284,8 +284,14 @@ function waitSpeech(fn){if(S.audio&&TTS.busy())S.timer=setTimeout(()=>waitSpeech
 $("#back").onclick=()=>{if(S.phase==="lesson"&&S.step>0)go(S.step-1,true)};
 $("#audio").onclick=()=>{
   S.audio=!S.audio;const b=$("#audio");b.textContent="Âm thanh: "+(S.audio?"Bật":"Tắt");b.classList.toggle("on",S.audio);
-  if(S.audio){S.akey="";audioAuto()}else{TTS.stop();$("#anote").hidden=true}
+  if(S.audio){SFX.preload([DIALOG_AUDIO.wrong,DIALOG_AUDIO.correct]);S.akey="";audioAuto()}else{TTS.stop();$("#anote").hidden=true}
 };
+/* File âm thanh cho 2 hộp thoại. Đặt DIALOG_SPEAK_TOO=true nếu muốn đọc thêm lời bằng giọng trình duyệt sau khi file phát xong. */
+const DIALOG_AUDIO={wrong:"audio/wrong3.wav",correct:"audio/correct.wav"},DIALOG_SPEAK_TOO=false;
+function playDialog(kind,parts){
+  const a=SFX.get(DIALOG_AUDIO[kind]);
+  SFX.play(DIALOG_AUDIO[kind]).then(()=>{if(DIALOG_SPEAK_TOO)a.onended=()=>sayParts(parts)}).catch(()=>sayParts(parts));
+}
 function showCongrats(){
   let d=$("#congrats");
   if(!d){
@@ -293,14 +299,14 @@ function showCongrats(){
     d.innerHTML='<div class="confetti" aria-hidden="true"></div><div class="boom-fx" aria-hidden="true">🎉</div><h2>Chúc mừng bạn! Đúng ngay lần đầu luôn.</h2><p>Nhưng lỡ tay đoán mò thì coi như chưa qua — học lại ngay!</p><div class="row" style="justify-content:center"><button class="pri" id="own">Câu này tôi TỰ LÀM!</button><button id="guess">Tôi đoán mò :((</button></div>';
     document.body.appendChild(d);
     d.addEventListener("cancel",e=>e.preventDefault());
-    d.querySelector("#own").onclick=()=>{d.close();S.locked=false;if(i<all().length-1){i++;load();paint();scrollTo(0,0)}else{finish()}};
-    d.querySelector("#guess").onclick=()=>{d.close();prog[S.q.id]={ok:false};save();S.locked=false;S.bad=new Set();S.ok=false;startLesson()};
+    d.querySelector("#own").onclick=()=>{SFX.stop();d.close();S.locked=false;if(i<all().length-1){i++;load();paint();scrollTo(0,0)}else{finish()}};
+    d.querySelector("#guess").onclick=()=>{SFX.stop();d.close();prog[S.q.id]={ok:false};save();S.locked=false;S.bad=new Set();S.ok=false;startLesson()};
   }
   const c=d.querySelector(".confetti"),cols=["#ffd84d","#ff6b6b","#4cc9f0","#6bd48a","#b983ff","#ff9f43"];c.innerHTML="";
   for(let n=0;n<48;n++){const s=document.createElement("i");
     s.style.cssText=`left:${Math.random()*100}%;background:${cols[n%cols.length]};animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.floor(Math.random()*360)}deg)`;c.appendChild(s)}
   d.showModal();d.querySelector("#own").focus();
-  if(S.audio)sayParts([
+  if(S.audio)playDialog("correct",[
     {t:"Chúc mừng bạn!",l:"vi",rate:1.15,pitch:1.9},
     {t:"Đúng ngay lần đầu luôn!",l:"vi",rate:1.3,pitch:2},
     {t:"Nhưng lỡ tay đoán mò thì coi như chưa qua.",l:"vi",rate:.9,pitch:.7},
@@ -314,10 +320,10 @@ function showBoom(){
     d.innerHTML='<div class="boom-fx" aria-hidden="true">💥</div><h2>Sai rồi, hãy lấy giấy bút ra học bài này ngay!</h2><p><b>Bạn sẵn sàng chưa?</b></p><button class="pri" id="ready">Sẵn sàng</button>';
     document.body.appendChild(d);
     d.addEventListener("cancel",e=>e.preventDefault());
-    d.querySelector("#ready").onclick=()=>{d.close();S.locked=false;startLesson()};
+    d.querySelector("#ready").onclick=()=>{SFX.stop();d.close();S.locked=false;startLesson()};
   }
   d.showModal();d.querySelector("#ready").focus();
-  if(S.audio)sayParts([
+  if(S.audio)playDialog("wrong",[
     {t:"Sai rồi!",l:"vi",rate:.7,pitch:.3},
     {t:"Hãy lấy giấy bút ra học bài này ngay!",l:"vi",rate:1.3,pitch:1.6},
     {t:"Bạn sẵn sàng chưa?",l:"vi",rate:.75,pitch:.4}
