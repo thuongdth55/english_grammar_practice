@@ -81,3 +81,5 @@ dialog#congrats button{padding:10px 16px;font-size:16px}
 
 .vi{border:4px dashed var(--ink);border-radius:12px;padding:12px 14px;margin:12px 0}
 .foot{margin-top:16px}
+
+.foot-q{font:600 18px/1.4 "IBM Plex Sans",sans-serif;margin-bottom:8px}

@@ -216,12 +216,14 @@ function chooseQ(){
   return `<div class="qt">Chọn lại</div><div class="qq">Theo bạn, nên chọn đáp án nào?</div>${S.msg?`<div class="qa">${esc(S.msg)}</div>`:""}`;
 }
 function paintFoot(){
-  const c=cur(),on=S.phase==="lesson"&&!!c&&c.k==="trans",el=$("#foot");
-  el.hidden=!on;el.innerHTML=on?'<div class="row"><button class="pri" id="nq">Câu tiếp</button><button id="again">Xem lại giải thích</button></div>':"";
+  const c=cur(),L=S.phase==="lesson"&&!!c,el=$("#foot");let h="";
+  if(L&&c.k==="trans")h='<div class="row"><button class="pri" id="nq">Câu tiếp</button><button id="again">Xem lại giải thích</button></div>';
+  else if(L&&c.k==="opts")h=S.ok?'<button class="pri" id="qnext">Next ▸</button>':'<div class="foot-q">Bạn đã xác định xong phần này chưa?</div><button class="pri" id="qreveal">Cùng xem kết quả nhé!</button>';
+  el.hidden=!h;el.innerHTML=h;
 }
 function optsQ(){
-  if(!S.ok)return `<div class="qt">So sánh các lựa chọn</div><div class="qq">Hãy so sánh nghĩa và từ loại của 4 đáp án bên dưới.</div><button class="pri" id="qreveal" style="margin-top:10px">Bạn đã xác định xong phần này chưa? Cùng xem kết quả nhé!</button>`;
-  return `<div class="qa">Nghĩa và từ loại đã hiện ngay dưới mỗi đáp án.</div><button class="pri" id="qnext">Next ▸</button>`;
+  if(!S.ok)return `<div class="qt">So sánh các lựa chọn</div><div class="qq">Hãy so sánh nghĩa và từ loại của 4 phương án bên dưới.</div>`;
+  return `<div class="qa">Nghĩa và từ loại đã hiện ngay dưới mỗi đáp án.</div>`;
 }
 function blankQ(){
   const st=blankStages()[0];
@@ -266,7 +268,7 @@ function buildSpeech(){
   }else if(c.k==="blank"){const st=blankStages()[0];
     p.push(...VI(S.sOk?"Đúng rồi! "+(st.why||""):S.sm||st.q));
   }else if(c.k==="opts"){
-    if(!S.ok)p.push(...VI("Hãy so sánh nghĩa và từ loại của 4 đáp án."));
+    if(!S.ok)p.push(...VI("Hãy so sánh nghĩa và từ loại của 4 phương án."));
     else Object.entries(q.options).forEach(([k,v])=>{const oa=(S.ex.option_analysis||[]).find(o=>o.option===k);
       p.push(...EN(v),...VI(oa?oa.meaning+". "+pos({word:v,pos:oa.pos}):""))});
   }else if(c.k==="choose"){
@@ -342,5 +344,6 @@ async function boot(){
   if(!QS.length){$("#box").innerHTML='Không có câu hỏi phù hợp. <a href="index.html">Chọn lại</a>';return}
   load();paint();
 }
-$("#foot").onclick=$("#box").onclick;
+const boxH=$("#box").onclick;
+$("#foot").onclick=e=>{const id=e.target.id;if(id==="qreveal"){S.ok=true;paint();sched();return}if(id==="qnext"){go(S.step+1);return}boxH(e)};
 boot();
